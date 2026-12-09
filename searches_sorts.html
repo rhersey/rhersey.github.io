@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hersey's GCSE Search & Sort Dash</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:#0f172a;
+color:white;
+padding:20px;
+}
+
+h1{
+text-align:center;
+font-size:3rem;
+margin-bottom:10px;
+color:#38bdf8;
+}
+
+.subtitle{
+text-align:center;
+margin-bottom:30px;
+color:#94a3b8;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:20px;
+}
+
+.card{
+background:#1e293b;
+border-radius:20px;
+padding:20px;
+box-shadow:0 0 20px rgba(56,189,248,.2);
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+}
+
+h2{
+color:#38bdf8;
+margin-bottom:15px;
+}
+
+button{
+background:#38bdf8;
+border:none;
+padding:10px 15px;
+border-radius:10px;
+cursor:pointer;
+margin:5px;
+font-weight:bold;
+}
+
+button:hover{
+background:#0ea5e9;
+}
+
+.array{
+display:flex;
+flex-wrap:wrap;
+gap:8px;
+margin:15px 0;
+}
+
+.value{
+width:45px;
+height:45px;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#334155;
+border-radius:10px;
+font-weight:bold;
+cursor:pointer;
+}
+
+.active{
+background:#f59e0b;
+}
+
+.found{
+background:#22c55e;
+}
+
+.compare{
+background:#a855f7;
+}
+
+.scoreBoard{
+background:#020617;
+padding:15px;
+margin-bottom:20px;
+border-radius:15px;
+text-align:center;
+}
+
+.question{
+margin-top:15px;
+font-size:1.1rem;
+}
+
+input{
+padding:8px;
+width:80%;
+margin-top:10px;
+}
+
+.correct{
+color:#22c55e;
+margin-top:10px;
+}
+
+.wrong{
+color:#ef4444;
+margin-top:10px;
+}
+
+.badges{
+margin-top:10px;
+}
+
+.badge{
+display:inline-block;
+padding:6px 10px;
+background:#22c55e;
+border-radius:10px;
+margin:4px;
+font-size:.8rem;
+}
+
+.footer{
+text-align:center;
+margin-top:30px;
+color:#94a3b8;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>🚀 Hersey's GCSE Search & Sort Dash</h1>
+<p class="subtitle">Master Searching & Sorting Algorithms</p>
+
+<div class="scoreBoard">
+<h2>🏆 Score: <span id="score">0</span></h2>
+<div id="badges"></div>
+</div>
+
+<div class="grid">
+
+<div class="card">
+<h2>🔍 Linear Search Challenge</h2>
+
+<p>Find the target number.</p>
+
+<div id="linearArray" class="array"></div>
+
+<p>Target: <strong id="linearTarget"></strong></p>
+
+<button onclick="generateLinear()">New Challenge</button>
+
+<p id="linearResult"></p>
+
+</div>
+
+<div class="card">
+<h2>⚡ Binary Search Challenge</h2>
+
+<p>Click the middle value repeatedly.</p>
+
+<div id="binaryArray" class="array"></div>
+
+<p>Target: <strong id="binaryTarget"></strong></p>
+
+<button onclick="generateBinary()">New Challenge</button>
+
+<p id="binaryResult"></p>
+
+</div>
+
+<div class="card">
+<h2>🫧 Bubble Sort Simulator</h2>
+
+<div id="bubbleArray" class="array"></div>
+
+<button onclick="bubblePass()">Next Pass</button>
+<button onclick="newBubble()">Reset</button>
+
+<p id="bubbleInfo"></p>
+
+</div>
+
+<div class="card">
+<h2>📥 Insertion Sort Simulator</h2>
+
+<div id="insertArray" class="array"></div>
+
+<button onclick="insertionStep()">Next Step</button>
+<button onclick="newInsertion()">Reset</button>
+
+<p id="insertInfo"></p>
+
+</div>
+
+<div class="card">
+<h2>🔀 Merge Sort Visualiser</h2>
+
+<div id="mergeArea"></div>
+
+<button onclick="showMerge()">Generate Example</button>
+
+</div>
+
+<div class="card">
+<h2>📝 GCSE Quiz</h2>
+
+<div id="quizQuestion"></div>
+
+<input id="quizAnswer">
+
+<br>
+
+<button onclick="checkQuiz()">Check Answer</button>
+
+<p id="quizFeedback"></p>
+
+</div>
+
+</div>
+
+<div class="footer">
+GCSE Computer Science Revision • Searches & Sorting Algorithms
+</div>
+
+<script>
+
+let score=0;
+
+function updateScore(points){
+score+=points;
+document.getElementById('score').textContent=score;
+
+if(score>=50 && !document.getElementById("badge1")){
+let badge=document.createElement("span");
+badge.className="badge";
+badge.id="badge1";
+badge.textContent="Binary Search Boss";
+document.getElementById("badges").appendChild(badge);
+}
+
+if(score>=100 && !document.getElementById("badge2")){
+let badge=document.createElement("span");
+badge.className="badge";
+badge.id="badge2";
+badge.textContent="Algorithm Legend";
+document.getElementById("badges").appendChild(badge);
+}
+
+}
+
+let linearNumbers=[];
+
+function generateLinear(){
+
+const container=document.getElementById("linearArray");
+container.innerHTML="";
+
+linearNumbers=[];
+
+for(let i=0;i<12;i++){
+linearNumbers.push(Math.floor(Math.random()*50)+1);
+}
+
+let target=linearNumbers[Math.floor(Math.random()*12)];
+
+document.getElementById("linearTarget").textContent=target;
+
+linearNumbers.forEach(num=>{
+
+let div=document.createElement('div');
+div.className='value';
+div.textContent=num;
+
+div.onclick=function(){
+
+if(num===target){
+
+div.classList.add("found");
+
+document.getElementById("linearResult").innerHTML=
+'<span class="correct">Correct! Linear search found the item.</span>';
+
+updateScore(10);
+
+}
+
+};
+
+container.appendChild(div);
+
+});
+
+}
+
+generateLinear();
+
+let binaryData=[];
+
+function generateBinary(){
+
+binaryData=[];
+
+for(let i=1;i<=31;i++){
+binaryData.push(i);
+}
+
+const target=
+binaryData[Math.floor(Math.random()*binaryData.length)];
+
+document.getElementById("binaryTarget").textContent=target;
+
+const container=document.getElementById("binaryArray");
+container.innerHTML="";
+
+binaryData.forEach(num=>{
+
+let div=document.createElement("div");
+
+div.className="value";
+
+div.textContent=num;
+
+div.onclick=function(){
+
+if(num===target){
+
+div.classList.add("found");
+
+document.getElementById("binaryResult").innerHTML=
+'<span class="correct">Target located!</span>';
+
+updateScore(10);
+
+}else{
+
+div.classList.add("compare");
+
+}
+
+};
+
+container.appendChild(div);
+
+});
+
+}
+
+generateBinary();
+
+let bubble=[];
+
+function newBubble(){
+
+bubble=[8,3,7,1,6,2];
+
+displayBubble();
+
+}
+
+function displayBubble(){
+
+let area=document.getElementById("bubbleArray");
+
+area.innerHTML="";
+
+bubble.forEach(n=>{
+
+let div=document.createElement("div");
+
+div.className="value";
+
+div.textContent=n;
+
+area.appendChild(div);
+
+});
+
+}
+
+function bubblePass(){
+
+for(let i=0;i<bubble.length-1;i++){
+
+if(bubble[i]>bubble[i+1]){
+
+[bubble[i],bubble[i+1]]=[bubble[i+1],bubble[i]];
+
+}
+
+}
+
+displayBubble();
+
+document.getElementById("bubbleInfo").textContent=
+"One bubble sort pass completed.";
+
+updateScore(5);
+
+}
+
+newBubble();
+
+let insertion=[8,3,7,1,6,2];
+let insertStep=1;
+
+function newInsertion(){
+
+insertion=[8,3,7,1,6,2];
+insertStep=1;
+drawInsertion();
+
+}
+
+function drawInsertion(){
+
+let area=document.getElementById("insertArray");
+area.innerHTML="";
+
+insertion.forEach(n=>{
+
+let d=document.createElement("div");
+d.className="value";
+d.textContent=n;
+
+area.appendChild(d);
+
+});
+
+}
+
+function insertionStep(){
+
+if(insertStep>=insertion.length)return;
+
+let key=insertion[insertStep];
+let j=insertStep-1;
+
+while(j>=0 && insertion[j]>key){
+
+insertion[j+1]=insertion[j];
+j--;
+
+}
+
+insertion[j+1]=key;
+insertStep++;
+
+drawInsertion();
+
+document.getElementById("insertInfo").textContent=
+"Insertion performed.";
+
+updateScore(5);
+
+}
+
+newInsertion();
+
+function showMerge(){
+
+let nums=[8,4,2,7,5,1];
+
+document.getElementById("mergeArea").innerHTML=
+`
+<p>Starting List:</p>
+<p>${nums.join(" , ")}</p>
+
+<hr>
+
+<p>Split:</p>
+<p>[8,4,2]</p>
+<p>[7,5,1]</p>
+
+<hr>
+
+<p>Sort Each Half:</p>
+<p>[2,4,8]</p>
+<p>[1,5,7]</p>
+
+<hr>
+
+<p>Merge:</p>
+<p><strong>[1,2,4,5,7,8]</strong></p>
+`;
+
+updateScore(5);
+
+}
+
+const quizQuestions=[
+
+{
+q:"Which search requires sorted data?",
+a:"binary"
+},
+
+{
+q:"Which sort repeatedly swaps neighbouring values?",
+a:"bubble"
+},
+
+{
+q:"Which sort builds a sorted section?",
+a:"insertion"
+},
+
+{
+q:"Which search checks every item one-by-one?",
+a:"linear"
+}
+
+];
+
+let currentQuestion=0;
+
+function nextQuestion(){
+
+currentQuestion=
+Math.floor(Math.random()*quizQuestions.length);
+
+document.getElementById("quizQuestion")
+.textContent=
+quizQuestions[currentQuestion].q;
+
+}
+
+function checkQuiz(){
+
+let answer=
+document.getElementById("quizAnswer")
+.value
+.toLowerCase()
+.trim();
+
+if(answer===quizQuestions[currentQuestion].a){
+
+document.getElementById("quizFeedback")
+.innerHTML=
+'<span class="correct">Correct ✅</span>';
+
+updateScore(10);
+
+nextQuestion();
+
+}else{
+
+document.getElementById("quizFeedback")
+.innerHTML=
+'<span class="wrong">Try again ❌</span>';
+
+}
+
+}
+
+nextQuestion();
+
+</script>
+
+</body>
+</html>
