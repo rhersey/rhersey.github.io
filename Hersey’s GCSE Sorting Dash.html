@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hersey’s GCSE Sorting Dash</title>
+<meta name="claude:search" content="A colourful GCSE computer science game on sorting algorithms: bubble sort, insertion sort and merge sort. Students watch each sort run step by step, then play a timed quiz with easy and hard levels and a high score. Python code shown by default, with an exam reference language option. Similar to a revision quiz game.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{--bg:#efeaff;--card:#fff;--ink:#1d1840;--mute:#60598a;--line:#d9d2fa;--pink:#ff4f8b;--teal:#00a99d;--yellow:#ffc233;--indigo:#4b3bff;--dim:#e4e0f5;--ok:#0f9d58;--bad:#e5383b;--donebg:#c8f5ee;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14122b;--card:#201d44;--ink:#f1efff;--mute:#aaa3d8;--line:#3a3570;--dim:#2c2859;--indigo:#8a7dff;--teal:#2ed3c4;--ok:#3ddc84;--bad:#ff6b6e;--donebg:#12504b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14122b;--card:#201d44;--ink:#f1efff;--mute:#aaa3d8;--line:#3a3570;--dim:#2c2859;--indigo:#8a7dff;--teal:#2ed3c4;--ok:#3ddc84;--bad:#ff6b6e;--donebg:#12504b;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Nunito,system-ui,sans-serif}
+header{background:linear-gradient(120deg,var(--indigo),var(--pink));color:#fff;padding:18px 16px 14px}
+h1{font:800 clamp(26px,7vw,40px)/1.05 "Baloo 2",system-ui,sans-serif;margin:0}
+header p{margin:2px 0 10px;opacity:.95}
+.tabs{display:flex;gap:8px}
+.tab{border:0;border-radius:99px;padding:8px 18px;font:800 15px Nunito,sans-serif;background:rgba(255,255,255,.25);color:#fff;cursor:pointer}
+.tab.on{background:#fff;color:#4b3bff}
+main{max-width:760px;margin:0 auto;padding:14px 14px 40px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px;margin-bottom:14px}
+button{font-family:inherit}
+.btn{border:0;border-radius:12px;padding:10px 16px;font-weight:800;font-size:15px;cursor:pointer;background:var(--indigo);color:#fff}
+.btn.alt{background:var(--yellow);color:#2b2200}.btn.ghost{background:var(--dim);color:var(--ink)}.btn.pink{background:var(--pink)}
+.btn:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.seg{display:inline-flex;border-radius:12px;overflow:hidden;border:2px solid var(--indigo)}
+.seg button{border:0;padding:8px 14px;font-weight:800;background:transparent;color:var(--indigo);cursor:pointer}
+.seg button.on{background:var(--indigo);color:#fff}
+.gw{display:flex;flex-wrap:wrap;gap:10px;padding:10px 0 4px}
+.grp{display:flex;gap:5px;padding:5px;border:2px dashed var(--line);border-radius:14px}
+.box{width:40px;text-align:center;border-radius:10px;background:var(--bg);border:2px solid var(--line);padding:6px 0;font:800 18px "Baloo 2",sans-serif;line-height:1.2;transition:.25s}
+.box.cmp{background:var(--yellow);border-color:#e0a000;color:#2b2200;transform:translateY(-5px)}
+.box.swap{background:var(--pink);border-color:var(--pink);color:#fff;transform:translateY(-5px)}
+.box.key{background:var(--indigo);border-color:var(--indigo);color:#fff;transform:translateY(-5px)}
+.box.done{background:var(--donebg);border-color:var(--teal)}
+.legend{font-size:13px;color:var(--mute)}
+.status{min-height:3.2em;font-weight:700}
+.target{display:inline-block;background:var(--pink);color:#fff;border-radius:10px;padding:2px 12px;font:800 20px "Baloo 2",sans-serif}
+pre{margin:0;background:#1d1840;color:#f1efff;border-radius:12px;padding:12px;overflow-x:auto;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace}
+.note{color:var(--mute);font-size:14px}
+.stats{display:flex;gap:14px;flex-wrap:wrap;font-weight:800}
+.stats span{background:var(--dim);border-radius:10px;padding:4px 12px}
+.opts{display:grid;gap:8px;margin-top:12px}
+.opt{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:12px;font-size:16px;font-weight:800;text-align:left;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--indigo)}
+.opt.right{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+.why{margin-top:12px;border-left:6px solid var(--teal);padding:6px 12px;background:var(--bg);border-radius:6px}
+h2{font:800 24px "Baloo 2",sans-serif;margin:0 0 6px}
+.big{font:800 54px/1 "Baloo 2",sans-serif;color:var(--pink)}
+@media (prefers-reduced-motion:reduce){.box{transition:none}}
+</style>
+</head>
+<body>
+<header>
+<h1>Hersey’s GCSE Sorting Dash</h1>
+<p>Bubble, insertion and merge sort: watch them work, then beat the clock.</p>
+<div class="tabs"><button class="tab on" id="t-learn" onclick="go('learn')">Watch</button><button class="tab" id="t-play" onclick="go('play')">Play</button></div>
+</header>
+<main id="app"></main>
+<script>
+const $=s=>document.querySelector(s);
+const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const sortedList=n=>{const s=new Set();while(s.size<n)s.add(rnd(1,99));return[...s].sort((a,b)=>a-b)};
+const asc=a=>a.slice().sort((x,y)=>x-y);
+const unsorted=n=>{const s=sortedList(n);let u;do{u=shuffle(s)}while(u.every((v,i)=>v===s[i]));return u};
+const fa=a=>"["+a.join(", ")+"]";
+
+/* ---------- traces: each step = {g:[[{v,c}]], text} ---------- */
+const mkg=(a,cls)=>[a.map((v,i)=>({v,c:cls[i]||""}))];
+function bubbleTrace(a){a=a.slice();const n=a.length,S=[{g:mkg(a,{}),text:"Start. Bubble sort compares neighbours and swaps them if the left one is bigger."}];
+ for(let i=0;i<n-1;i++){let sw=false;const dn={};for(let k=n-i;k<n;k++)dn[k]="done";
+  for(let j=0;j<n-1-i;j++){const x=a[j],y=a[j+1],need=x>y;if(need){a[j]=y;a[j+1]=x;sw=true}
+   S.push({g:mkg(a,{...dn,[j]:need?"swap":"cmp",[j+1]:need?"swap":"cmp"}),text:`Pass ${i+1}: compare ${x} and ${y}. `+(need?`${x} is bigger, so swap them.`:`Already in order, so leave them.`)})}
+  if(!sw){const all={};a.forEach((_,k)=>all[k]="done");S.push({g:mkg(a,all),text:`Pass ${i+1} made no swaps, so the list is sorted and the algorithm stops.`});return S}
+  if(i===n-2){}
+ }
+ const all={};a.forEach((_,k)=>all[k]="done");S.push({g:mkg(a,all),text:"Sorted! Each pass puts the biggest remaining item at the end."});return S}
+function insertionTrace(a){a=a.slice();const n=a.length,S=[{g:mkg(a,{}),text:"Start. Insertion sort grows a sorted section on the left, one item at a time."}];
+ for(let i=1;i<n;i++){const key=a[i],dn={};for(let k=0;k<i;k++)dn[k]="done";
+  S.push({g:mkg(a,{...dn,[i]:"key"}),text:`Take ${key} as the key. Compare it with the sorted items on its left.`});
+  let p=i;
+  while(p>0){const L=a[p-1];
+   if(L>key){a[p]=L;a[p-1]=key;p--;const d2={};for(let k=0;k<i+1;k++)d2[k]="done";d2[p]="key";d2[p+1]="swap";
+    S.push({g:mkg(a,d2),text:`${L} is bigger than ${key}, so ${L} shifts right.`+(p===0?` ${key} has reached the start.`:"")})}
+   else{const d2={};for(let k=0;k<i+1;k++)d2[k]="done";d2[p]="key";S.push({g:mkg(a,d2),text:`${L} is not bigger than ${key}, so ${key} stays here.`});break}}
+ }
+ const all={};a.forEach((_,k)=>all[k]="done");S.push({g:mkg(a,all),text:"Sorted! Every item has been inserted into its correct place."});return S}
+function mergeTwo(l,r){const o=[];let i=0,j=0;while(i<l.length&&j<r.length)o.push(l[i]<=r[j]?l[i++]:r[j++]);return o.concat(l.slice(i),r.slice(j))}
+function mergeTrace(a){const mg=(gs,c)=>gs.map(x=>x.map(v=>({v,c})));let gr=[a];
+ const S=[{g:mg(gr,""),text:"Start. Merge sort splits the list in half again and again, then merges sorted lists back together."}];
+ while(gr.some(x=>x.length>1)){gr=gr.flatMap(x=>{if(x.length<2)return[x];const m=Math.floor(x.length/2);return[x.slice(0,m),x.slice(m)]});
+  S.push({g:mg(gr,""),text:`Split every list in half: now ${gr.length} lists.`+(gr.every(x=>x.length<2)?" Lists of one item are already sorted.":"")})}
+ while(gr.length>1){const nx=[];for(let i=0;i<gr.length;i+=2)nx.push(i+1<gr.length?mergeTwo(gr[i],gr[i+1]):gr[i]);gr=nx;
+  S.push({g:mg(gr,gr.length===1?"done":"cmp"),text:gr.length===1?"Final merge. One sorted list. Done!":`Merge pairs of lists. Compare the front items and take the smaller each time. Now ${gr.length} lists.`})}
+ return S}
+const TR={bub:bubbleTrace,ins:insertionTrace,mrg:mergeTrace};
+const NAME={bub:"Bubble",ins:"Insertion",mrg:"Merge"};
+const INFO={bub:"Bubble sort compares neighbouring items and swaps them if they are in the wrong order. It repeats passes until a pass has no swaps. Pink = swapped, yellow = compared, green = in final place.",
+ins:"Insertion sort takes the next item (the key, in blue) and moves it left into the correct place in the sorted section on the left (green).",
+mrg:"Merge sort is divide and conquer: split until every list has one item, then merge pairs of sorted lists, always taking the smaller front item."};
+
+let lang="py";
+const CODE={py:{bub:`def bubble_sort(items):
+    n = len(items)
+    for i in range(n - 1):
+        swapped = False
+        for j in range(n - 1 - i):
+            if items[j] > items[j + 1]:
+                items[j], items[j + 1] = items[j + 1], items[j]
+                swapped = True
+        if not swapped:
+            break`,ins:`def insertion_sort(items):
+    for i in range(1, len(items)):
+        key = items[i]
+        j = i - 1
+        while j >= 0 and items[j] > key:
+            items[j + 1] = items[j]
+            j = j - 1
+        items[j + 1] = key`,mrg:`def merge_sort(items):
+    if len(items) <= 1:
+        return items
+    mid = len(items) // 2
+    left = merge_sort(items[:mid])
+    right = merge_sort(items[mid:])
+    return merge(left, right)
+
+def merge(left, right):
+    result = []
+    i = 0
+    j = 0
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            result.append(left[i])
+            i = i + 1
+        else:
+            result.append(right[j])
+            j = j + 1
+    return result + left[i:] + right[j:]`},
+ex:{bub:`procedure bubbleSort(items)
+    n = items.length
+    do
+        swapped = false
+        for j = 0 to n - 2
+            if items[j] > items[j + 1] then
+                temp = items[j]
+                items[j] = items[j + 1]
+                items[j + 1] = temp
+                swapped = true
+            endif
+        next j
+        n = n - 1
+    until swapped == false
+endprocedure`,ins:`procedure insertionSort(items)
+    for i = 1 to items.length - 1
+        key = items[i]
+        j = i - 1
+        while j >= 0 AND items[j] > key
+            items[j + 1] = items[j]
+            j = j - 1
+        endwhile
+        items[j + 1] = key
+    next i
+endprocedure`,mrg:`function mergeSort(items)
+    if items.length <= 1 then
+        return items
+    endif
+    mid = items.length DIV 2
+    left = mergeSort(items[0:mid])
+    right = mergeSort(items[mid:items.length])
+    return merge(left, right)
+endfunction
+
+function merge(left, right)
+    result = []
+    i = 0
+    j = 0
+    while i < left.length AND j < right.length
+        if left[i] <= right[j] then
+            result.append(left[i])
+            i = i + 1
+        else
+            result.append(right[j])
+            j = j + 1
+        endif
+    endwhile
+    // add any items left over
+    return result + left[i:] + right[j:]
+endfunction`}};
+
+const S={view:"learn",learn:null,g:null};
+let timer=null;
+const stopTimer=()=>{clearInterval(timer);timer=null};
+function go(v){S.view=v;$("#t-learn").classList.toggle("on",v==="learn");$("#t-play").classList.toggle("on",v==="play");stopTimer();v==="learn"?renderLearn():renderPlayMenu()}
+
+/* ---------- WATCH ---------- */
+function newLearn(alg){const a=alg||(S.learn?S.learn.alg:"bub");S.learn={alg:a,list:unsorted(8),k:0}}
+function boxes(g){return`<div class="gw">${g.map(x=>`<div class="grp">${x.map(o=>`<div class="box ${o.c}">${o.v}</div>`).join("")}</div>`).join("")}</div>`}
+function renderLearn(){
+ if(!S.learn)newLearn("bub");
+ const L=S.learn,steps=TR[L.alg](L.list),k=Math.min(L.k,steps.length-1),done=k===steps.length-1;
+ $("#app").innerHTML=`<div class="card">
+  <div class="bar"><div class="seg">${["bub","ins","mrg"].map(a=>`<button class="${L.alg===a?"on":""}" onclick="newLearn('${a}');renderLearn()">${NAME[a]}</button>`).join("")}</div>
+  <span class="stats"><span>Step ${k}/${steps.length-1}</span></span></div>
+  <p class="note">${INFO[L.alg]}</p>
+  ${boxes(steps[k].g)}
+  <p class="status">${steps[k].text}</p>
+  <div class="bar"><button class="btn" onclick="S.learn.k=${k+1};renderLearn()" ${done?"disabled":""}>Step</button><button class="btn ghost" onclick="S.learn.k=0;renderLearn()">Restart</button><button class="btn alt" onclick="newLearn();renderLearn()">New list</button><button class="btn ghost" onclick="S.learn.k=${steps.length-1};renderLearn()" ${done?"disabled":""}>Skip to end</button></div>
+ </div>
+ <div class="card">
+  <div class="bar"><b>Code</b><div class="seg"><button class="${lang==="py"?"on":""}" onclick="lang='py';renderLearn()">Python</button><button class="${lang==="ex"?"on":""}" onclick="lang='ex';renderLearn()">Exam reference language</button></div></div>
+  <pre>${CODE[lang][L.alg]}</pre>
+ </div>
+ <div class="card"><b>Which should you pick?</b><p class="note" style="margin:4px 0 0">Bubble and insertion sort are simple and fine for short lists. Insertion sort is quick when the list is nearly sorted already. Merge sort is more complex but much faster on long lists, because it keeps halving the problem.</p></div>`;
+}
+
+/* ---------- PLAY ---------- */
+const hiKey=d=>"hersey-sort-hi-"+d;
+function getHi(d){try{return +localStorage.getItem(hiKey(d))||0}catch(e){return 0}}
+function setHi(d,v){try{localStorage.setItem(hiKey(d),v)}catch(e){}}
+function renderPlayMenu(){
+ stopTimer();
+ $("#app").innerHTML=`<div class="card"><h2>Choose your level</h2>
+ <p class="note">Answer questions on bubble, insertion and merge sort. Correct answers score 10 points, plus 5 bonus points once you have 3 right in a row. The clock is running!</p>
+ <div class="opts"><button class="opt" onclick="startGame('easy')">Easy: 8 questions, short lists<br><span class="note">High score: ${getHi("easy")}</span></button>
+ <button class="opt" onclick="startGame('hard')">Hard: 10 questions, longer lists, tracing the sorts<br><span class="note">High score: ${getHi("hard")}</span></button></div></div>`;
+}
+const CONCEPT=[
+ ["Compares neighbouring items and swaps them if they are in the wrong order",0],
+ ["Takes one item at a time and inserts it into the correct place in the sorted section on the left",1],
+ ["Splits the list in half again and again, then merges sorted lists back together",2],
+ ["After one pass, the largest item is guaranteed to be at the end of the list",0],
+ ["Is a divide and conquer algorithm",2],
+ ["Can stop early if a pass through the list makes no swaps",0],
+ ["Is usually the fastest of the three on a very long list",2],
+ ["Works well on a list that is already nearly sorted, because few items need to move",1]];
+const TF=[
+ ["Bubble sort repeats passes until a pass makes no swaps.",true,"A pass with no swaps means every neighbouring pair is in order, so the list is sorted."],
+ ["Merge sort needs the list to be sorted before it starts.",false,"Merge sort does the sorting itself. It only merges lists that it has already sorted."],
+ ["Insertion sort builds up a sorted list one item at a time.",true,"The sorted section on the left grows by one item each time a key is inserted."],
+ ["Bubble sort is usually the quickest choice for sorting a very large list.",false,"Bubble sort makes lots of comparisons and swaps. Merge sort is much faster on big lists."],
+ ["In merge sort, a list with one item counts as already sorted.",true,"That is why splitting stops at single items. They are the starting point for merging."],
+ ["If a bubble sort pass makes zero swaps, the list is sorted.",true,"No neighbouring pair needed swapping, so everything is in order."]];
+function mk(correct,cands,fmt=x=>x){const c=String(fmt(correct)),set=[c];for(const x of shuffle(cands)){const s=String(fmt(x));if(!set.includes(s)&&set.length<4)set.push(s)}const opts=shuffle(set);return{opts,ans:opts.indexOf(c)}}
+const bp=(a,p)=>{a=a.slice();for(let i=0;i<p;i++)for(let j=0;j<a.length-1-i;j++)if(a[j]>a[j+1])[a[j],a[j+1]]=[a[j+1],a[j]];return a};
+const ins=(a,k)=>{a=a.slice();for(let i=1;i<=k;i++){const key=a[i];let j=i-1;while(j>=0&&a[j]>key){a[j+1]=a[j];j--}a[j+1]=key}return a};
+const rev=a=>a.slice().reverse();
+const rot=a=>a.slice(1).concat(a[0]);
+function genQ(hard){
+ const ty=shuffle(hard?["bpass","bpass","bcount","iafter","iafter","ishift","merge","merge","split","concept","tf"]:["bpass","bcount","iafter","ishift","merge","split","concept","concept","tf"])[0];
+ if(ty==="bpass"){const n=hard?rnd(6,7):rnd(5,6),a=unsorted(n),c=bp(a,1),sw=a.slice();for(let j=0;j<n-1;j++)if(sw[j]>sw[j+1]){[sw[j],sw[j+1]]=[sw[j+1],sw[j]];break}
+  const o=mk(c,[bp(a,2),asc(a),sw,rev(c),rot(c),a],fa);
+  return{groups:[a],text:`Bubble sort is run on this list. What does the list look like after the first pass?`,...o,why:`In one pass, each neighbouring pair is compared and swapped if the left one is bigger. The biggest item bubbles to the end. Result: ${fa(c)}.`}}
+ if(ty==="bcount"){const n=hard?rnd(7,9):rnd(5,7),a=unsorted(n);let sw=0;const b=a.slice();for(let j=0;j<n-1;j++)if(b[j]>b[j+1]){[b[j],b[j+1]]=[b[j+1],b[j]];sw++}
+  if(Math.random()<.5){const o=mk(n-1,[n,n-2,n-3,n+1,2*n].filter(x=>x>=1&&x!==n-1));return{groups:[a],text:`Bubble sort runs on this list of ${n} items. How many comparisons are made in the first pass?`,...o,why:`The first pass compares every neighbouring pair: ${n} items make ${n-1} pairs.`}}
+  const o=mk(sw,[sw+1,sw-1,sw+2,0,n-1,n].filter(x=>x>=0&&x<=n-1&&x!==sw));return{groups:[a],text:"Bubble sort runs on this list. How many swaps are made in the first pass?",...o,why:`Compare each pair in turn and count the swaps. The first pass gives ${fa(b)} after ${sw} ${sw===1?"swap":"swaps"}.`}}
+ if(ty==="iafter"){const n=hard?7:6,k=hard?3:2,a=unsorted(n),c=ins(a,k);
+  const o=mk(c,[ins(a,k-1),ins(a,k+1),asc(a),a,rev(c),rot(c)],fa);
+  return{groups:[a],text:`Insertion sort is run on this list. What does the list look like after the item at index ${k} has been inserted into its place?`,...o,why:`The first ${k+1} items (indexes 0 to ${k}) are now in order, and the rest haven’t been touched. Result: ${fa(c)}.`}}
+ if(ty==="ishift"){const n=rnd(6,8),a=unsorted(n),i=rnd(3,n-1),pre=ins(a,i-1).slice(0,i),key=a[i],c=pre.filter(x=>x>key).length;
+  const o=mk(c,[c+1,c-1,c+2,0,i,i-1].filter(x=>x>=0&&x<=i&&x!==c));
+  return{groups:[pre],text:`Insertion sort has sorted the first ${i} items (above). The next key is <span class="target">${key}</span>. How many of the sorted items move one place right to make room for it?`,...o,why:`Items bigger than ${key} shift right. In ${fa(pre)} that is ${c} ${c===1?"item":"items"}.`}}
+ if(ty==="merge"){const m=hard?8:6,s=sortedList(m),sh=shuffle(s),h=m/2,l=asc(sh.slice(0,h)),r=asc(sh.slice(h)),c=asc(s),sw=c.slice();[sw[1],sw[2]]=[sw[2],sw[1]];
+  const o=mk(c,[l.concat(r),r.concat(l),rev(c),sw],fa);
+  return{groups:[l,r],text:"These two sorted lists are merged. What is the merged list?",...o,why:`Merge compares the front items of each list and takes the smaller one each time. Result: ${fa(c)}.`}}
+ if(ty==="split"){const n=hard?16:8;
+  if(Math.random()<.5){const c=n/4,o=mk(c,[n/2,n/8,1,n,2].filter(x=>x!==c));return{text:`Merge sort splits a list of ${n} items in half, then splits each half in half again. How many items are in each list after the second split?`,...o,why:`${n} splits into 2 lists of ${n/2}, then into 4 lists of ${c}.`}}
+  const o=mk(n,[n/2,n/4,1,n-1,2*n]);return{text:`Merge sort splits a list of ${n} items until it can’t split any more. How many separate lists are there at the end of the splitting?`,...o,why:`It keeps halving until every list holds one item, so there are ${n} lists of one item.`}}
+ if(ty==="concept"){const q=CONCEPT[rnd(0,CONCEPT.length-1)];
+  return{text:`Which sorting algorithm: <i>${q[0].charAt(0).toLowerCase()+q[0].slice(1)}</i>?`,opts:["Bubble sort","Insertion sort","Merge sort"],ans:q[1],why:`That describes ${["bubble sort","insertion sort","merge sort"][q[1]]}.`}}
+ const q=TF[rnd(0,TF.length-1)];
+ return{text:`True or false? ${q[0]}`,opts:["True","False"],ans:q[1]?0:1,why:q[2]}
+}
+const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+function startGame(d){stopTimer();S.g={d,hard:d==="hard",total:d==="hard"?10:8,i:0,score:0,right:0,streak:0,t0:Date.now(),secs:0};timer=setInterval(()=>{S.g.secs=Math.floor((Date.now()-S.g.t0)/1000);const e=$("#clock");if(e)e.textContent=fmt(S.g.secs)},250);nextQ()}
+function nextQ(){const g=S.g;if(g.i>=g.total)return finish();g.q=genQ(g.hard);g.i++;g.done=false;renderQ()}
+function renderQ(){
+ const g=S.g,q=g.q,p=g.pick;
+ const gr=q.groups?`<div class="gw">${q.groups.map(x=>`<div class="grp">${x.map(v=>`<div class="box">${v}</div>`).join("")}</div>`).join("")}</div>`:"";
+ $("#app").innerHTML=`<div class="card"><div class="stats"><span>Question ${g.i}/${g.total}</span><span>Score ${g.score}</span><span>Time <b id="clock">${fmt(g.secs)}</b></span></div>
+ <p style="font-weight:800;margin:14px 0 4px">${q.text}</p>${gr}
+ <div class="opts">${q.opts.map((o,i)=>`<button class="opt ${g.done?(i===q.ans?"right":i===p?"wrong":""):""}" ${g.done?"disabled":""} onclick="answer(${i})">${o}</button>`).join("")}</div>
+ ${g.done?`<div class="why"><b>${p===q.ans?"Correct!"+(g.bonus?" +5 streak bonus.":""):"Not quite."}</b> ${q.why}</div><div class="bar"><button class="btn pink" onclick="nextQ()">${g.i>=g.total?"See results":"Next question"}</button></div>`:""}
+ </div>`;
+}
+function answer(i){const g=S.g;if(g.done)return;g.done=true;g.pick=i;g.bonus=false;if(i===g.q.ans){g.right++;g.streak++;g.score+=10;if(g.streak>=3){g.score+=5;g.bonus=true}}else g.streak=0;renderQ()}
+function finish(){
+ stopTimer();const g=S.g,hi=getHi(g.d),isNew=g.score>hi;if(isNew)setHi(g.d,g.score);
+ const msg=g.right===g.total?"Perfect run! Sorting champion.":g.right>=g.total*.7?"Great work. Nearly there.":"Keep practising. Try the Watch tab, then play again.";
+ $("#app").innerHTML=`<div class="card" style="text-align:center"><h2>Finished!</h2><div class="big">${g.score}</div><p>${g.right} of ${g.total} correct in ${fmt(g.secs)}</p>
+ <p><b>${isNew?"New high score!":"High score: "+hi}</b> (${g.d})</p><p class="note">${msg}</p>
+ <div class="bar" style="justify-content:center"><button class="btn pink" onclick="startGame('${g.d}')">Play again</button><button class="btn ghost" onclick="renderPlayMenu()">Change level</button><button class="btn alt" onclick="go('learn')">Watch again</button></div></div>`;
+}
+renderLearn();
+</script>
+</body>
+</html>

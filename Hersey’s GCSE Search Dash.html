@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hersey’s GCSE Search Dash</title>
+<meta name="claude:search" content="A colourful GCSE computer science game on linear search and binary search. Students watch both algorithms run step by step, then play a timed quiz with easy and hard levels and a high score. Python code shown by default, with an exam reference language option. Similar to a revision quiz game.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{--bg:#efeaff;--card:#fff;--ink:#1d1840;--mute:#60598a;--line:#d9d2fa;--pink:#ff4f8b;--teal:#00a99d;--yellow:#ffc233;--indigo:#4b3bff;--dim:#e4e0f5;--ok:#0f9d58;--bad:#e5383b;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14122b;--card:#201d44;--ink:#f1efff;--mute:#aaa3d8;--line:#3a3570;--dim:#2c2859;--indigo:#8a7dff;--teal:#2ed3c4;--ok:#3ddc84;--bad:#ff6b6e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14122b;--card:#201d44;--ink:#f1efff;--mute:#aaa3d8;--line:#3a3570;--dim:#2c2859;--indigo:#8a7dff;--teal:#2ed3c4;--ok:#3ddc84;--bad:#ff6b6e;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Nunito,system-ui,sans-serif}
+header{background:linear-gradient(120deg,var(--indigo),var(--pink));color:#fff;padding:18px 16px 14px}
+h1{font:800 clamp(26px,7vw,40px)/1.05 "Baloo 2",system-ui,sans-serif;margin:0}
+header p{margin:2px 0 10px;opacity:.95}
+.tabs{display:flex;gap:8px}
+.tab{border:0;border-radius:99px;padding:8px 18px;font:800 15px Nunito,sans-serif;background:rgba(255,255,255,.25);color:#fff;cursor:pointer}
+.tab.on{background:#fff;color:#4b3bff}
+main{max-width:760px;margin:0 auto;padding:14px 14px 40px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px;margin-bottom:14px}
+button{font-family:inherit}
+.btn{border:0;border-radius:12px;padding:10px 16px;font-weight:800;font-size:15px;cursor:pointer;background:var(--indigo);color:#fff}
+.btn.alt{background:var(--yellow);color:#2b2200}.btn.ghost{background:var(--dim);color:var(--ink)}.btn.pink{background:var(--pink)}
+.btn:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.seg{display:inline-flex;border-radius:12px;overflow:hidden;border:2px solid var(--indigo)}
+.seg button{border:0;padding:8px 14px;font-weight:800;background:transparent;color:var(--indigo);cursor:pointer}
+.seg button.on{background:var(--indigo);color:#fff}
+.scroll{overflow-x:auto;padding-bottom:6px}
+.row{display:flex;gap:6px;min-width:max-content;padding:4px 2px}
+.box{width:46px;text-align:center;border-radius:12px;background:var(--bg);border:2px solid var(--line);padding:6px 0 4px;transition:.25s}
+.box b{display:block;font:800 20px "Baloo 2",sans-serif;line-height:1.1}
+.box i{display:block;font-size:12px;color:var(--mute);font-style:normal}
+.box .tag{display:block;height:18px;font-size:12px;font-weight:800;color:var(--pink)}
+.box.out{background:var(--dim);opacity:.45}
+.box.mid{background:var(--yellow);border-color:#e0a000;color:#2b2200;transform:translateY(-6px)}
+.box.mid i{color:#5a4600}
+.box.found{background:var(--teal);border-color:var(--teal);color:#00231f;transform:translateY(-6px)}
+.box.found i{color:#00231f}
+.status{min-height:3.2em;font-weight:700}
+.target{display:inline-block;background:var(--pink);color:#fff;border-radius:10px;padding:2px 12px;font:800 22px "Baloo 2",sans-serif}
+pre{margin:0;background:#1d1840;color:#f1efff;border-radius:12px;padding:12px;overflow-x:auto;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace}
+.note{color:var(--mute);font-size:14px}
+.stats{display:flex;gap:14px;flex-wrap:wrap;font-weight:800}
+.stats span{background:var(--dim);border-radius:10px;padding:4px 12px}
+.opts{display:grid;gap:8px;margin-top:12px}
+.opt{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:12px;font-size:16px;font-weight:800;text-align:left;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--indigo)}
+.opt.right{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+.why{margin-top:12px;border-left:6px solid var(--teal);padding:6px 12px;background:var(--bg);border-radius:6px}
+h2{font:800 24px "Baloo 2",sans-serif;margin:0 0 6px}
+.big{font:800 54px/1 "Baloo 2",sans-serif;color:var(--pink)}
+@media (prefers-reduced-motion:reduce){.box{transition:none}}
+</style>
+</head>
+<body>
+<header>
+<h1>Hersey’s GCSE Search Dash</h1>
+<p>Linear search vs binary search: watch it, then beat it.</p>
+<div class="tabs"><button class="tab on" id="t-learn" onclick="go('learn')">Watch</button><button class="tab" id="t-play" onclick="go('play')">Play</button></div>
+</header>
+<main id="app"></main>
+<script>
+const $=s=>document.querySelector(s);
+const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const sortedList=n=>{const s=new Set();while(s.size<n)s.add(rnd(1,99));return[...s].sort((a,b)=>a-b)};
+const unsorted=n=>{const s=sortedList(n);let u;do{u=shuffle(s)}while(u.every((v,i)=>v===s[i]));return u};
+const absent=l=>{let x;do{x=rnd(1,99)}while(l.includes(x));return x};
+function binTrace(list,t){let lo=0,hi=list.length-1;const steps=[];while(lo<=hi){const mid=Math.floor((lo+hi)/2),v=list[mid];const res=v===t?"found":v<t?"low":"high";const nlo=res==="low"?mid+1:lo,nhi=res==="high"?mid-1:hi;steps.push({lo,hi,mid,v,res,nlo,nhi});if(res==="found")break;lo=nlo;hi=nhi}return steps}
+function linTrace(list,t){const steps=[];for(let i=0;i<list.length;i++){const hit=list[i]===t;steps.push({i,v:list[i],hit});if(hit)break}return steps}
+
+let lang="py";
+const CODE={
+py:{lin:`def linear_search(items, target):
+    for i in range(len(items)):
+        if items[i] == target:
+            return i
+    return -1`,bin:`def binary_search(items, target):
+    low = 0
+    high = len(items) - 1
+    while low <= high:
+        mid = (low + high) // 2
+        if items[mid] == target:
+            return mid
+        elif items[mid] < target:
+            low = mid + 1
+        else:
+            high = mid - 1
+    return -1`},
+ex:{lin:`function linearSearch(items, target)
+    for i = 0 to items.length - 1
+        if items[i] == target then
+            return i
+        endif
+    next i
+    return -1
+endfunction`,bin:`function binarySearch(items, target)
+    low = 0
+    high = items.length - 1
+    while low <= high
+        mid = (low + high) DIV 2
+        if items[mid] == target then
+            return mid
+        elseif items[mid] < target then
+            low = mid + 1
+        else
+            high = mid - 1
+        endif
+    endwhile
+    return -1
+endfunction`}};
+
+const S={view:"learn",learn:null,g:null};
+function go(v){S.view=v;$("#t-learn").classList.toggle("on",v==="learn");$("#t-play").classList.toggle("on",v==="play");v==="learn"?renderLearn():renderPlayMenu();if(v!=="play")stopTimer()}
+
+/* ---------- WATCH ---------- */
+function newLearn(alg){const list=sortedList(11);const t=Math.random()<.85?list[rnd(0,10)]:absent(list);S.learn={alg:alg||(S.learn?S.learn.alg:"bin"),list,t,k:0}}
+function renderLearn(){
+ if(!S.learn)newLearn("bin");
+ const L=S.learn,bin=L.alg==="bin",steps=bin?binTrace(L.list,L.t):linTrace(L.list,L.t),k=L.k,cur=k>0?steps[k-1]:null,done=k===steps.length;
+ let status=`Find <span class="target">${L.t}</span> in the list. Press <b>Step</b> to run one pass of the loop.`;
+ if(cur){
+  if(bin){
+   status=`low = ${cur.lo}, high = ${cur.hi}, so mid = (${cur.lo} + ${cur.hi}) DIV 2 = ${cur.mid}. items[${cur.mid}] is ${cur.v}. `+
+    (cur.res==="found"?`That is the target. Found at index ${cur.mid}!`:cur.res==="low"?`${cur.v} is smaller than ${L.t}, so the target must be on the right. Set low = ${cur.mid+1}.`:`${cur.v} is bigger than ${L.t}, so the target must be on the left. Set high = ${cur.mid-1}.`);
+   if(done&&cur.res!=="found")status+=` Now low is more than high, so ${L.t} is not in the list.`;
+  }else{
+   status=`Check index ${cur.i}: the item is ${cur.v}. `+(cur.hit?`That is the target. Found at index ${cur.i}!`:`Not ${L.t}, so move to the next item.`);
+   if(done&&!cur.hit)status+=` That was the last item, so ${L.t} is not in the list.`;
+  }
+ }
+ const boxes=L.list.map((v,i)=>{let c="",tag="";
+  if(cur){
+   if(bin){if(i<cur.lo||i>cur.hi)c="out";if(i===cur.mid)c=cur.res==="found"?"found":"mid";tag=(i===cur.lo?"L":"")+(i===cur.mid?"M":"")+(i===cur.hi?"H":"")}
+   else{if(i<cur.i)c="out";if(i===cur.i)c=cur.hit?"found":"mid"}
+  }
+  return `<div class="box ${c}"><span class="tag">${tag}</span><b>${v}</b><i>${i}</i></div>`}).join("");
+ $("#app").innerHTML=`
+ <div class="card">
+  <div class="bar"><div class="seg"><button class="${bin?"":"on"}" onclick="newLearn('lin');renderLearn()">Linear</button><button class="${bin?"on":""}" onclick="newLearn('bin');renderLearn()">Binary</button></div>
+  <span class="stats"><span>Checks: ${k}</span></span></div>
+  <p class="note">${bin?"Binary search starts in the middle and throws away half the list each time. The list must be sorted. L = low, M = mid, H = high.":"Linear search checks each item in order from the start. It works on any list, sorted or not."}</p>
+  <div class="scroll"><div class="row" style="padding-top:12px">${boxes}</div></div>
+  <p class="status">${status}</p>
+  <div class="bar"><button class="btn" onclick="S.learn.k++;renderLearn()" ${done?"disabled":""}>Step</button><button class="btn ghost" onclick="S.learn.k=0;renderLearn()">Restart</button><button class="btn alt" onclick="newLearn();renderLearn()">New list</button></div>
+ </div>
+ <div class="card">
+  <div class="bar"><b>Code</b><div class="seg"><button class="${lang==="py"?"on":""}" onclick="lang='py';renderLearn()">Python</button><button class="${lang==="ex"?"on":""}" onclick="lang='ex';renderLearn()">Exam reference language</button></div></div>
+  <pre>${CODE[lang][bin?"bin":"lin"]}</pre>
+ </div>
+ <div class="card"><b>Which is better?</b><p class="note" style="margin:4px 0 0">Binary search needs far fewer checks on big lists: 1000 items take about 10 checks at most, where linear could need 1000. But binary only works on a sorted list. Linear search works on any list.</p></div>`;
+}
+
+/* ---------- PLAY ---------- */
+let timer=null;
+function stopTimer(){clearInterval(timer);timer=null}
+const hiKey=d=>"hersey-search-hi-"+d;
+function getHi(d){try{return +localStorage.getItem(hiKey(d))||0}catch(e){return 0}}
+function setHi(d,v){try{localStorage.setItem(hiKey(d),v)}catch(e){}}
+function renderPlayMenu(){
+ stopTimer();
+ $("#app").innerHTML=`<div class="card"><h2>Choose your level</h2>
+ <p class="note">Answer every question about linear and binary search. Correct answers score 10 points, plus 5 bonus points once you have 3 right in a row. The clock is running!</p>
+ <div class="opts"><button class="opt" onclick="startGame('easy')">Easy: 8 questions, short lists<br><span class="note">High score: ${getHi("easy")}</span></button>
+ <button class="opt" onclick="startGame('hard')">Hard: 10 questions, longer lists, tracing binary search<br><span class="note">High score: ${getHi("hard")}</span></button></div></div>`;
+}
+const TF=[
+ ["Binary search only works on a sorted list.",true,"Binary search decides which half to throw away by comparing with the middle item, so the list must be in order."],
+ ["Linear search can only be used on a sorted list.",false,"Linear search just checks items one by one, so it works on any list."],
+ ["In the worst case, linear search checks every item in the list.",true,"If the target is last or missing, every item gets checked."],
+ ["Binary search throws away about half of the remaining items after each check.",true,"That is why it needs so few checks on big lists."],
+ ["If the target is the first item, linear search finds it after one check.",true,"It starts at index 0, so a first-item target is found straight away."],
+ ["For a sorted list of 1000 items, linear search is usually faster than binary search.",false,"Binary search needs about 10 checks at most. Linear search could need up to 1000."],
+ ["Linear search is a sensible choice for a short, unsorted list.",true,"The list is unsorted so binary is not allowed, and it is short so linear is quick enough."],
+ ["Binary search can be used on an unsorted list if you start in the middle.",false,"The list must be sorted first. Without order, throwing away half the list could throw away the target."]
+];
+function mk(correct,cands,fmt=x=>x){const c=String(fmt(correct)),set=[c];for(const x of shuffle(cands)){const s=String(fmt(x));if(!set.includes(s)&&set.length<4)set.push(s)}const opts=shuffle(set);return{opts,ans:opts.indexOf(c)}}
+function genQ(hard){
+ const types=hard?["lin","pick","mid","range","count","tf","range","count"]:["lin","pick","mid","count","tf","lin"];
+ const ty=types[rnd(0,types.length-1)];
+ if(ty==="lin"){const n=hard?rnd(10,14):rnd(6,9),list=unsorted(n),has=Math.random()<.8,t=has?list[rnd(0,n-1)]:absent(list),idx=list.indexOf(t),c=has?idx+1:n;
+  const o=mk(c,[c+1,c-1,c+2,c-2,n,1,n-1].filter(x=>x>=1&&x<=n&&x!==c));
+  return{list,show:1,text:`A linear search looks for <span class="target">${t}</span>. How many items does it check?`,...o,why:has?`Linear search starts at index 0 and checks in order. ${t} is at index ${idx}, so that is ${idx+1} checks.`:`${t} is not in the list, so linear search has to check all ${n} items.`}}
+ if(ty==="pick"){const n=rnd(7,9),s=Math.random()<.5,list=s?sortedList(n):unsorted(n),opts=["Linear search only","Binary search only","Both searches","Neither search"];
+  return{list,show:1,text:"Which searches can be used on this list?",opts,ans:s?2:0,why:s?"Linear search works on any list. This list is sorted, so binary search works too.":"This list is out of order. Binary search needs a sorted list, so only linear search can be used."}}
+ if(ty==="mid"){const n=hard?rnd(10,15):rnd(7,12),list=sortedList(n),t=list[rnd(0,n-1)],c=Math.floor((n-1)/2);
+  const o=mk(c,[0,n-1,Math.ceil((n-1)/2),c+1,c-1,Math.floor(n/4)].filter(x=>x>=0&&x<n&&x!==c));
+  return{list,show:1,text:`Binary search looks for <span class="target">${t}</span>. Which index does it check first?`,...o,why:`low = 0 and high = ${n-1}, so mid = (0 + ${n-1}) DIV 2 = ${c}.`}}
+ if(ty==="range"){let list,t,st;do{list=sortedList(rnd(10,15));t=list[rnd(0,list.length-1)];st=binTrace(list,t)[0]}while(st.res==="found");
+  const f=([a,b])=>`low = ${a}, high = ${b}`,c=[st.nlo,st.nhi],m=st.mid;
+  const o=mk(c,[[m+1,st.hi],[st.lo,m-1],[m,st.hi],[st.lo,m],[m-1,st.hi],[st.lo,m+1]],f);
+  return{list,show:1,text:`Binary search looks for <span class="target">${t}</span>. It starts with low = 0 and high = ${list.length-1}. After the first check (index ${m}, value ${st.v}), what are low and high?`,...o,why:st.res==="low"?`${st.v} is smaller than ${t}, so the target is on the right: low = mid + 1 = ${m+1}. High stays ${st.hi}.`:`${st.v} is bigger than ${t}, so the target is on the left: high = mid - 1 = ${m-1}. Low stays ${st.lo}.`}}
+ if(ty==="count"){const n=hard?rnd(11,15):rnd(7,10),list=sortedList(n),t=list[rnd(0,n-1)],st=binTrace(list,t),c=st.length,li=list.indexOf(t)+1;
+  const o=mk(c,[c+1,c-1,c+2,li,n,1].filter(x=>x>=1&&x<=n&&x!==c));
+  return{list,show:1,text:`Binary search looks for <span class="target">${t}</span>. How many checks does it make to find it?`,...o,why:`It checks indexes ${st.map(s=>s.mid).join(", ")}. That is ${c} ${c===1?"check":"checks"}. Linear search would need ${li}.`}}
+ const q=TF[rnd(0,TF.length-1)];
+ return{text:`True or false? ${q[0]}`,opts:["True","False"],ans:q[1]?0:1,why:q[2]}
+}
+function startGame(d){stopTimer();S.g={d,hard:d==="hard",total:d==="hard"?10:8,i:0,score:0,right:0,streak:0,t0:Date.now(),secs:0};timer=setInterval(()=>{S.g.secs=Math.floor((Date.now()-S.g.t0)/1000);const e=$("#clock");if(e)e.textContent=fmt(S.g.secs)},250);nextQ()}
+const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+function nextQ(){const g=S.g;if(g.i>=g.total)return finish();g.q=genQ(g.hard);g.i++;g.done=false;renderQ()}
+function renderQ(){
+ const g=S.g,q=g.q;
+ const list=q.list?`<div class="scroll"><div class="row" style="padding-top:8px">${q.list.map((v,i)=>`<div class="box"><b>${v}</b><i>${i}</i></div>`).join("")}</div></div>`:"";
+ const picked=g.pick;
+ $("#app").innerHTML=`<div class="card"><div class="stats"><span>Question ${g.i}/${g.total}</span><span>Score ${g.score}</span><span>Time <b id="clock">${fmt(g.secs)}</b></span></div>
+ <p style="font-weight:800;margin:14px 0 4px">${q.text}</p>${list}
+ <div class="opts">${q.opts.map((o,i)=>`<button class="opt ${g.done?(i===q.ans?"right":i===picked?"wrong":""):""}" ${g.done?"disabled":""} onclick="answer(${i})">${o}</button>`).join("")}</div>
+ ${g.done?`<div class="why"><b>${picked===q.ans?"Correct!"+(g.bonus?" +5 streak bonus.":""):"Not quite."}</b> ${q.why}</div><div class="bar"><button class="btn pink" onclick="nextQ()">${g.i>=g.total?"See results":"Next question"}</button></div>`:""}
+ </div>`;
+}
+function answer(i){const g=S.g;if(g.done)return;g.done=true;g.pick=i;g.bonus=false;if(i===g.q.ans){g.right++;g.streak++;g.score+=10;if(g.streak>=3){g.score+=5;g.bonus=true}}else g.streak=0;renderQ()}
+function finish(){
+ stopTimer();const g=S.g,hi=getHi(g.d),isNew=g.score>hi;if(isNew)setHi(g.d,g.score);
+ const msg=g.right===g.total?"Perfect run! Search champion.":g.right>=g.total*.7?"Great work. Nearly there.":"Keep practising. Try the Watch tab, then play again.";
+ $("#app").innerHTML=`<div class="card" style="text-align:center"><h2>Finished!</h2><div class="big">${g.score}</div><p>${g.right} of ${g.total} correct in ${fmt(g.secs)}</p>
+ <p><b>${isNew?"New high score!":"High score: "+hi}</b> (${g.d})</p><p class="note">${msg}</p>
+ <div class="bar" style="justify-content:center"><button class="btn pink" onclick="startGame('${g.d}')">Play again</button><button class="btn ghost" onclick="renderPlayMenu()">Change level</button><button class="btn alt" onclick="go('learn')">Watch again</button></div></div>`;
+}
+renderLearn();
+</script>
+</body>
+</html>
