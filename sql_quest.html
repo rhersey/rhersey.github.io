@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hersey's SQL Quest | GCSE Computer Science</title>
+
+<style>
+:root {
+  font-family: system-ui, "Segoe UI", sans-serif;
+  color: #eaf2ff;
+  background: #0a1025;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: radial-gradient(
+    circle at 10% 0%,
+    #253b74,
+    #0a1025 65%
+  );
+}
+
+.wrap {
+  max-width: 1160px;
+  margin: auto;
+  padding: 22px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+h1 {
+  font-size: clamp(27px, 4vw, 43px);
+  margin: 0;
+}
+
+h1 span { color: #6cf0d3; }
+
+.muted { color: #bdcce8; }
+
+.stats {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.chip {
+  background: #233660;
+  border: 1px solid #4c6799;
+  border-radius: 20px;
+  padding: 10px 14px;
+  font-weight: 800;
+}
+
+.hero, .panel {
+  background: #142344;
+  border: 1px solid #405b91;
+  border-radius: 18px;
+  padding: 20px;
+  margin-top: 18px;
+}
+
+.hero {
+  background: linear-gradient(
+    120deg,
+    #1c3671,
+    #402568
+  );
+}
+
+.modes {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(160px, 1fr)
+  );
+  gap: 10px;
+}
+
+.mode {
+  border: 2px solid #516b9b;
+  background: #1d3059;
+  color: white;
+  text-align: left;
+  padding: 15px;
+  border-radius: 13px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.mode strong { display: block; }
+
+.mode small { color: #b9cbed; }
+
+.mode.active {
+  border-color: #6cf0d3;
+  background: #24586a;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.progress {
+  height: 10px;
+  background: #354971;
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 17px 0;
+}
+
+.progress > div {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(
+    90deg,
+    #64e8d5,
+    #f7e679
+  );
+  transition: width 0.2s;
+}
+
+.tablewrap {
+  overflow: auto;
+  border-radius: 12px;
+  border: 1px solid #536c9e;
+  margin: 16px 0;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 440px;
+  background: #101e3c;
+}
+
+th, td {
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 1px solid #32486e;
+}
+
+th {
+  background: #29467b;
+  color: #a7ffea;
+}
+
+tr:last-child td { border-bottom: 0; }
+
+.prompt {
+  font-size: clamp(19px, 2.7vw, 25px);
+  font-weight: 800;
+  margin: 15px 0;
+}
+
+.answers {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(220px, 1fr)
+  );
+  gap: 10px;
+}
+
+.answer {
+  background: #263d6a;
+  color: white;
+  border: 2px solid #526c9c;
+  border-radius: 11px;
+  padding: 13px;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.answer:hover:not(:disabled) {
+  border-color: #6df5dc;
+}
+
+.answer.correct {
+  background: #175a50;
+  border-color: #69f0bd;
+}
+
+.answer.wrong {
+  background: #6d304e;
+  border-color: #ff98b5;
+}
+
+.answer:disabled { cursor: default; }
+
+textarea {
+  width: 100%;
+  min-height: 112px;
+  background: #091630;
+  color: #eaf9ff;
+  border: 2px solid #6685ba;
+  border-radius: 12px;
+  padding: 14px;
+  font: 17px/1.6 Consolas, monospace;
+  resize: vertical;
+}
+
+.buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #ffe185;
+  outline-offset: 2px;
+}
+
+.primary {
+  background: #70efd3;
+  color: #09273a;
+  border: 0;
+  border-radius: 10px;
+  padding: 11px 17px;
+  font-weight: 900;
+}
+
+.secondary {
+  background: #314e7e;
+  color: white;
+  border: 1px solid #6582b6;
+  border-radius: 10px;
+  padding: 11px 17px;
+}
+
+.feedback {
+  padding: 14px;
+  border-radius: 11px;
+  background: #263c65;
+  margin-top: 14px;
+  line-height: 1.6;
+}
+
+.feedback.good {
+  border-left: 5px solid #6af0b3;
+}
+
+.feedback.bad {
+  border-left: 5px solid #ff8fa7;
+}
+
+.hidden { display: none !important; }
+
+code {
+  background: #091833;
+  padding: 2px 5px;
+  border-radius: 5px;
+  color: #a4ffdf;
+}
+
+.reference {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(200px, 1fr)
+  );
+  gap: 10px;
+}
+
+.ref {
+  background: #1e335c;
+  padding: 13px;
+  border-radius: 10px;
+  line-height: 1.6;
+}
+
+.ref b { color: #8cf3df; }
+
+.tiny {
+  font-size: 13px;
+  color: #b4c8e6;
+}
+
+.result { margin-top: 12px; }
+
+.result h3 { margin: 12px 0 7px; }
+
+@media (max-width: 600px) {
+  .wrap { padding: 12px; }
+
+  .panel, .hero { padding: 15px; }
+
+  .answers { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrap">
+
+<header>
+  <div>
+    <h1>🗃️ Hersey's <span>SQL QUEST</span></h1>
+    <div class="muted">
+      GCSE Computer Science • Learn, Read and Write SQL
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="chip">
+      ⭐ <span id="score">0</span>
+    </div>
+    <div class="chip">
+      🔥 <span id="streak">0</span>
+    </div>
+    <div class="chip">
+      🏆 Best <span id="best">0</span>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+
+  <h2>🎮 Become a Database Detective!</h2>
+
+  <p>
+    Explore database tables, choose the correct
+    queries, predict their results and write your
+    own SQL.
+  </p>
+
+  <p>
+    Start with <b>SELECT</b>, <b>FROM</b>
+    and <b>WHERE</b>.
+  </p>
+
+  <div class="modes">
+
+    <button class="mode active" data-mode="learn">
+      <strong>📘 Level 1: Learn</strong>
+      <small>Build your first query</small>
+    </button>
+
+    <button class="mode" data-mode="read">
+      <strong>🔎 Level 2: Read</strong>
+      <small>Understand SQL results</small>
+    </button>
+
+    <button class="mode" data-mode="write">
+      <strong>⌨️ Level 3: Write</strong>
+      <small>Type real SQL</small>
+    </button>
+
+    <button class="mode" data-mode="challenge">
+      <strong>🏆 Level 4: GCSE Mix</strong>
+      <small>Exam-style challenges</small>
+    </button>
+
+  </div>
+</section>
+
+<main class="panel">
+
+  <div class="row">
+    <strong id="modeTitle">
+      📘 Level 1: Learn
+    </strong>
+
+    <span id="counter" class="muted">
+      1 / 8
+    </span>
+  </div>
+
+  <div class="progress">
+    <div id="bar"></div>
+  </div>
+
+  <div id="play">
+
+    <div class="row">
+      <h2 id="tableTitle" style="margin:0">
+        Table: Students
+      </h2>
+
+      <span class="tiny" id="tableHint">
+        Read the data carefully
+      </span>
+    </div>
+
+    <div class="tablewrap" id="sourceTable"></div>
+
+    <div class="prompt" id="question"></div>
+
+    <div id="sqlExample" class="hidden"></div>
+
+    <div id="answers" class="answers"></div>
+
+    <div id="editor" class="hidden">
+
+      <label for="queryInput">
+        <b>Write your SQL query:</b>
+      </label>
+
+      <textarea
+        id="queryInput"
+        spellcheck="false"
+        placeholder="SELECT Name FROM Students WHERE YearGroup = 10;"
+      ></textarea>
+
+      <div class="buttons">
+
+        <button id="hintBtn" class="secondary">
+          💡 Hint
+        </button>
+
+        <button id="checkBtn" class="primary">
+          ▶ Run SQL
+        </button>
+
+      </div>
+
+    </div>
+
+    <div
+      id="feedback"
+      class="feedback hidden"
+      aria-live="polite">
+    </div>
+
+    <div id="result" class="result hidden"></div>
+
+    <div class="buttons">
+
+      <button id="nextBtn" class="primary hidden">
+        Next Challenge →
+      </button>
+
+      <button id="restartBtn" class="secondary">
+        ↻ Restart Level
+      </button>
+
+    </div>
+
+  </div>
+
+  <div id="finish" class="hidden"></div>
+
+</main>
+
+<section class="panel">
+
+  <div class="row">
+
+    <h2 style="margin:0">
+      📌 SQL Cheat Sheet
+    </h2>
+
+    <button id="guideBtn" class="secondary">
+      Hide Guide
+    </button>
+
+  </div>
+
+  <div id="guide">
+
+    <div class="reference">
+
+      <div class="ref">
+        <b>SELECT</b><br>
+        Which columns do you want?<br>
+        <code>SELECT Name</code>
+      </div>
+
+      <div class="ref">
+        <b>FROM</b><br>
+        Which table contains the data?<br>
+        <code>FROM Students</code>
+      </div>
+
+      <div class="ref">
+        <b>WHERE</b><br>
+        Which records must match a condition?<br>
+        <code>WHERE YearGroup = 10</code>
+      </div>
+
+      <div class="ref">
+        <b>SELECT *</b><br>
+        Show every column.<br>
+        <code>SELECT * FROM Students;</code>
+      </div>
+
+    </div>
+
+    <p>
+      <code>
+        SELECT Name FROM Students WHERE YearGroup = 10;
+      </code>
+    </p>
+
+    <p class="muted">
+      Text values need single quotes:
+      <code>WHERE Club = 'Coding'</code>
+    </p>
+
+    <p class="muted">
+      Numbers do not need quotes:
+      <code>WHERE Points &gt; 50</code>
+    </p>
+
+    <p class="muted">
+      SQL keywords are not case-sensitive.
+      End your query with a semicolon if you can.
+    </p>
+
+  </div>
+
+</section>
+
+<p class="tiny">
+  Offline classroom resource • Fictional example data •
+  Safe, limited SQL practice engine
+</p>
+
+</div>
+
+<script>
+"use strict";
+
+// ==========================================
+// SQL QUEST DATABASES
+// ==========================================
+
+const $ = id => document.getElementById(id);
+
+const db = {
+
+  Students: [
+
+    {
+      StudentID: 1,
+      Name: "Aisha",
+      YearGroup: 10,
+      Club: "Coding",
+      Points: 85
+    },
+
+    {
+      StudentID: 2,
+      Name: "Ben",
+      YearGroup: 11,
+      Club: "Chess",
+      Points: 42
+    },
+
+    {
+      StudentID: 3,
+      Name: "Chloe",
+      YearGroup: 10,
+      Club: "Art",
+      Points: 67
+    },
+
+    {
+      StudentID: 4,
+      Name: "Daniel",
+      YearGroup: 9,
+      Club: "Coding",
+      Points: 91
+    },
+
+    {
+      StudentID: 5,
+      Name: "Ella",
+      YearGroup: 11,
+      Club: "Coding",
+      Points: 54
+    },
+
+    {
+      StudentID: 6,
+      Name: "Finn",
+      YearGroup: 10,
+      Club: "Chess",
+      Points: 38
+    }
+
+  ],
+
+  Games: [
+
+    {
+      GameID: 1,
+      Title: "Pixel Quest",
+      Genre: "Adventure",
+      AgeRating: 7,
+      Price: 15
+    },
+
+    {
+      GameID: 2,
+      Title: "Space Dash",
+      Genre: "Arcade",
+      AgeRating: 3,
+      Price: 8
+    },
+
+    {
+      GameID: 3,
+      Title: "Block Builder",
+      Genre: "Sandbox",
+      AgeRating: 7,
+      Price: 22
+    },
+
+    {
+      GameID: 4,
+      Title: "Race Pro",
+      Genre: "Racing",
+      AgeRating: 12,
+      Price: 30
+    },
+
+    {
+      GameID: 5,
+      Title: "Star Fighter",
+      Genre: "Arcade",
+      AgeRating: 12,
+      Price: 18
+    }
+
+  ],
+
+  Books: [
+
+    {
+      BookID: 1,
+      Title: "Code Breakers",
+      Author: "Morgan",
+      Pages: 180,
+      Available: "Yes"
+    },
+
+    {
+      BookID: 2,
+      Title: "Future Worlds",
+      Author: "Patel",
+      Pages: 240,
+      Available: "No"
+    },
+
+    {
+      BookID: 3,
+      Title: "Robot Rescue",
+      Author: "Morgan",
+      Pages: 150,
+      Available: "Yes"
+    },
+
+    {
+      BookID: 4,
+      Title: "Mystery Island",
+      Author: "Lewis",
+      Pages: 310,
+      Available: "Yes"
+    },
+
+    {
+      BookID: 5,
+      Title: "Data Detectives",
+      Author: "Patel",
+      Pages: 120,
+      Available: "No"
+    }
+
+  ]
+
+};
+
+// ==========================================
+// GET TABLE COLUMNS
+// ==========================================
+
+function columns(table) {
+  return Object.keys(db[table][0]);
+}
+
+// ==========================================
+// GCSE SQL TASKS
+// ==========================================
+
+const tasks = [
+
+  {
+    t: "Students",
+    p: "Show the Name of every student.",
+    sql: "SELECT Name FROM Students;"
+  },
+
+  {
+    t: "Students",
+    p: "Show all columns for every student.",
+    sql: "SELECT * FROM Students;"
+  },
+
+  {
+    t: "Students",
+    p: "Show Name for students in YearGroup 10.",
+    sql: "SELECT Name FROM Students WHERE YearGroup = 10;"
+  },
+
+  {
+    t: "Students",
+    p: "Show Name and Points for members of the Coding club.",
+    sql: "SELECT Name, Points FROM Students WHERE Club = 'Coding';"
+  },
+
+  {
+    t: "Games",
+    p: "Show Title and Price for every game.",
+    sql: "SELECT Title, Price FROM Games;"
+  },
+
+  {
+    t: "Games",
+    p: "Show Title for games costing less than 20.",
+    sql: "SELECT Title FROM Games WHERE Price < 20;"
+  },
+
+  {
+    t: "Books",
+    p: "Show Title for books that are available.",
+    sql: "SELECT Title FROM Books WHERE Available = 'Yes';"
+  },
+
+  {
+    t: "Books",
+    p: "Show Title and Pages for books with more than 200 pages.",
+    sql: "SELECT Title, Pages FROM Books WHERE Pages > 200;"
+  }
+
+];
+
+// ==========================================
+// GAME VARIABLES
+// ==========================================
+
+let mode = "learn";
+let idx = 0;
+let score = 0;
+let streak = 0;
+let best = 0;
+let answered = false;
+
+try {
+  best = Number(
+    localStorage.getItem("sqlQuestBest")
+  ) || 0;
+} catch (error) {
+  best = 0;
+}
+
+$("best").textContent = best;
+
+// ==========================================
+// HTML ESCAPING
+// ==========================================
+
+function escapeHTML(value) {
+
+  return String(value).replace(
+    /[&<>"']/g,
+    character => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[character]
+  );
+
+}
+
+// ==========================================
+// DISPLAY DATABASE TABLE
+// ==========================================
+
+function tableHTML(rows, cols) {
+
+  const heading =
+    "<thead><tr>" +
+    cols.map(
+      col => "<th>" + escapeHTML(col) + "</th>"
+    ).join("") +
+    "</tr></thead>";
+
+  const body =
+    "<tbody>" +
+    rows.map(row => {
+
+      return "<tr>" +
+        cols.map(col => {
+
+          return "<td>" +
+            escapeHTML(row[col]) +
+            "</td>";
+
+        }).join("") +
+        "</tr>";
+
+    }).join("") +
+    "</tbody>";
+
+  return "<table>" + heading + body + "</table>";
+
+}
+
+// ==========================================
+// SIMPLE SQL QUERY ENGINE
+// ==========================================
+
+function parseSQL(sql) {
+
+  const statement = sql
+    .trim()
+    .replace(/;\s*$/, "")
+    .trim();
+
+  const pattern =
+    /^SELECT\s+(\*|[a-z_]\w*(?:\s*,\s*[a-z_]\w*)*)\s+FROM\s+([a-z_]\w*)(?:\s+WHERE\s+([a-z_]\w*)\s*(=|!=|<>|>=|<=|>|<)\s*(?:'([^']*)'|"([^"]*)"|(-?\d+(?:\.\d+)?)))?\s*$/i;
+
+  const match = pattern.exec(statement);
+
+  if (!match) {
+
+    throw Error(
+      "Use SELECT columns FROM Table " +
+      "[WHERE Column = value]. " +
+      "Text values must be in quotes."
+    );
+
+  }
+
+  // Identify table.
+
+  const table = Object.keys(db).find(
+    name =>
+      name.toLowerCase() ===
+      match[2].toLowerCase()
+  );
+
+  if (!table) {
+    throw Error("Unknown table: " + match[2]);
+  }
+
+  const available = columns(table);
+
+  const resolve = name =>
+    available.find(
+      col =>
+        col.toLowerCase() ===
+        name.toLowerCase()
+    );
+
+  // Identify selected columns.
+
+  const selected = match[1] === "*"
+    ? available
+    : match[1].split(",").map(
+        name => resolve(name.trim())
+      );
+
+  if (selected.some(name => !name)) {
+
+    throw Error(
+      "One of the SELECT columns does not exist."
+    );
+
+  }
+
+  // Identify WHERE condition.
+
+  const where = match[3]
+    ? resolve(match[3])
+    : null;
+
+  if (match[3] && !where) {
+
+    throw Error(
+      "WHERE column " +
+      match[3] +
+      " does not exist."
+    );
+
+  }
+
+  const value =
+    match[5] ?? match[6] ?? match[7];
+
+  const operator = match[4];
+
+  if (where) {
+
+    const sample = db[table][0][where];
+
+    if (
+      typeof sample === "number" &&
+      match[7] === undefined
+    ) {
+      throw Error(
+        "Use a number without quotes for " + where
+      );
+    }
+
+    if (
+      typeof sample === "string" &&
+      match[7] !== undefined
+    ) {
+      throw Error(
+        "Put text values inside single quotes."
+      );
+    }
+
+  }
+
+  // Filter matching records.
+
+  const rows = db[table].filter(row => {
+
+    if (!where) return true;
+
+    const a = row[where];
+
+    const b = typeof a === "number"
+      ? Number(value)
+      : value;
+
+    switch (operator) {
+
+      case "=":
+        return a === b;
+
+      case "!=":
+      case "<>":
+        return a !== b;
+
+      case ">":
+        return a > b;
+
+      case "<":
+        return a < b;
+
+      case ">=":
+        return a >= b;
+
+      case "<=":
+        return a <= b;
+
+      default:
+        return false;
+
+    }
+
+  });
+
+  return {
+
+    table: table,
+
+    cols: selected,
+
+    rows: rows.map(row =>
+      Object.fromEntries(
+        selected.map(col => [
+          col,
+          row[col]
+        ])
+      )
+    )
+
+  };
+
+}
+
+// ==========================================
+// COMPARE QUERY RESULTS
+// ==========================================
+
+function same(a, b) {
+
+  return (
+    a.table === b.table &&
+    a.cols.join("|") === b.cols.join("|") &&
+    JSON.stringify(a.rows) ===
+    JSON.stringify(b.rows)
+  );
+
+}
+
+// ==========================================
+// CURRENT TASK
+// ==========================================
+
+function getTask() {
+  return tasks[idx];
+}
+
+// ==========================================
+// UPDATE SCOREBOARD
+// ==========================================
+
+function hud() {
+
+  $("score").textContent = score;
+  $("streak").textContent = streak;
+
+  $("counter").textContent =
+    (idx + 1) + " / " + tasks.length;
+
+  $("bar").style.width =
+    (
+      (idx + (answered ? 1 : 0)) /
+      tasks.length * 100
+    ) + "%";
+
+}
+
+// ==========================================
+// GENERATE MULTIPLE CHOICE OPTIONS
+// ==========================================
+
+function optionsFor(task) {
+
+  const correct = task.sql;
+
+  let wrong = [
+
+    correct.replace(/SELECT/i, "SHOW"),
+
+    correct.replace(/FROM/i, "IN"),
+
+    correct.replace(/WHERE/i, "WHEN")
+
+  ];
+
+  if (!/WHERE/i.test(correct)) {
+
+    wrong = [
+
+      correct.replace(/SELECT/i, "GET"),
+
+      correct.replace(/FROM/i, "TABLE"),
+
+      correct.replace(/SELECT/i, "FIND")
+
+    ];
+
+  }
+
+  return [correct, ...wrong].sort(
+    () => Math.random() - 0.5
+  );
+
+}
+
+// ==========================================
+// DISPLAY QUESTION
+// ==========================================
+
+function render() {
+
+  answered = false;
+
+  const task = getTask();
+
+  $("play").classList.remove("hidden");
+  $("finish").classList.add("hidden");
+
+  $("feedback").classList.add("hidden");
+  $("result").classList.add("hidden");
+  $("nextBtn").classList.add("hidden");
+
+  $("sourceTable").innerHTML =
+    tableHTML(
+      db[task.t],
+      columns(task.t)
+    );
+
+  $("tableTitle").textContent =
+    "📊 Table: " + task.t;
+
+  const prefix = {
+
+    learn: "Choose the correct SQL: ",
+
+    read: "Predict the result of this query: ",
+
+    write: "Write SQL to: ",
+
+    challenge: "GCSE challenge: "
+
+  };
+
+  $("question").textContent =
+    prefix[mode] + task.p;
+
+  $("sqlExample").classList.toggle(
+    "hidden",
+    mode !== "read"
+  );
+
+  $("answers").classList.toggle(
+    "hidden",
+    mode === "write" ||
+    mode === "challenge"
+  );
+
+  $("editor").classList.toggle(
+    "hidden",
+    mode === "learn" ||
+    mode === "read"
+  );
+
+  $("answers").innerHTML = "";
+  $("queryInput").value = "";
+
+  $("checkBtn").disabled = false;
+
+  // READ SQL MODE
+
+  if (mode === "read") {
+
+    $("sqlExample").innerHTML =
+      "<p><code>" +
+      escapeHTML(task.sql) +
+      "</code></p>";
+
+    $("question").textContent =
+      "How many rows will this SQL query return?";
+
+    const count =
+      parseSQL(task.sql).rows.length;
+
+    let choices = [
+      count,
+      count + 1,
+      Math.max(0, count - 1),
+      count + 2
+    ].filter(
+      (value, i, array) =>
+        array.indexOf(value) === i
+    );
+
+    while (choices.length < 4) {
+      choices.push(
+        choices[choices.length - 1] + 2
+      );
+    }
+
+    choices.sort(() => Math.random() - 0.5);
+
+    choices.forEach(value => {
+
+      addAnswer(
+        String(value),
+        String(count),
+        task
+      );
+
+    });
+
+  }
+
+  // LEARN SQL MODE
+
+  else if (mode === "learn") {
+
+    optionsFor(task).forEach(value => {
+
+      addAnswer(
+        value,
+        task.sql,
+        task
+      );
+
+    });
+
+  }
+
+  // GCSE CHALLENGE MODE
+
+  else if (mode === "challenge") {
+
+    $("question").textContent =
+      "GCSE Challenge: " +
+      task.p +
+      " Write a complete SELECT query.";
+
+  }
+
+  hud();
+
+}
+
+// ==========================================
+// MULTIPLE CHOICE ANSWERS
+// ==========================================
+
+function addAnswer(value, correct, task) {
+
+  const button =
+    document.createElement("button");
+
+  button.className = "answer";
+  button.textContent = value;
+
+  button.addEventListener("click", () => {
+
+    if (answered) return;
+
+    const good = value === correct;
+
+    document.querySelectorAll(".answer")
+      .forEach(option => {
+
+        option.disabled = true;
+
+        if (option.textContent === correct) {
+          option.classList.add("correct");
+        }
+
+        else if (option === button) {
+          option.classList.add("wrong");
+        }
+
+      });
+
+    mark(
+      good,
+      task,
+      good
+        ? "Correct!"
+        : "Look at the highlighted correct answer."
+    );
+
+  });
+
+  $("answers").appendChild(button);
+
+}
+
+// ==========================================
+// MARK ANSWER
+// ==========================================
+
+function mark(good, task, text) {
+
+  answered = true;
+
+  if (good) {
+
+    streak++;
+
+    score +=
+      100 +
+      Math.min(streak - 1, 5) * 20;
+
+  }
+
+  else {
+    streak = 0;
+  }
+
+  const feedback = $("feedback");
+
+  feedback.className =
+    "feedback " + (good ? "good" : "bad");
+
+  feedback.textContent =
+    (good ? "✅ " : "❌ ") +
+    text +
+    " Model SQL: " +
+    task.sql;
+
+  // Show expected query results.
+
+  $("result").classList.remove("hidden");
+
+  const result = parseSQL(task.sql);
+
+  $("result").innerHTML =
+    "<h3>✅ Expected Query Result (" +
+    result.rows.length +
+    " rows)</h3>" +
+    '<div class="tablewrap">' +
+    tableHTML(result.rows, result.cols) +
+    "</div>";
+
+  $("nextBtn").classList.remove("hidden");
+
+  $("nextBtn").textContent =
+    idx === tasks.length - 1
+      ? "See Results 🏆"
+      : "Next Challenge →";
+
+  hud();
+
+}
+
+// ==========================================
+// CHECK WRITTEN SQL
+// ==========================================
+
+function check() {
+
+  if (answered) return;
+
+  const task = getTask();
+
+  try {
+
+    const submitted =
+      parseSQL($("queryInput").value);
+
+    const expected =
+      parseSQL(task.sql);
+
+    const good =
+      same(submitted, expected);
+
+    $("checkBtn").disabled = true;
+
+    mark(
+      good,
+      task,
+      good
+        ? "Your SQL returned the correct columns and rows!"
+        : "Your query ran, but its result does not match the task."
+    );
+
+  }
+
+  catch (error) {
+
+    $("feedback").className =
+      "feedback bad";
+
+    $("feedback").textContent =
+      "⚠️ " +
+      error.message +
+      " Fix your SQL and try again.";
+
+  }
+
+}
+
+// ==========================================
+// END OF LEVEL
+// ==========================================
+
+function end() {
+
+  if (score > best) {
+
+    best = score;
+
+    try {
+
+      localStorage.setItem(
+        "sqlQuestBest",
+        String(best)
+      );
+
+    } catch (error) {
+      // Game still works without storage.
+    }
+
+    $("best").textContent = best;
+
+  }
+
+  $("play").classList.add("hidden");
+  $("finish").classList.remove("hidden");
+
+  $("bar").style.width = "100%";
+
+  $("finish").innerHTML =
+    "<h2>🏆 Level Complete!</h2>" +
+    "<p>You earned <strong>" +
+    score +
+    "</strong> points. " +
+    (
+      score >= 800
+        ? "Brilliant SQL skills!"
+        : "Keep practising to improve your SQL confidence."
+    ) +
+    "</p>" +
+    '<button id="again" class="primary">' +
+    "↻ Play Again</button>";
+
+  $("again").addEventListener(
+    "click",
+    start
+  );
+
+}
+
+// ==========================================
+// START / RESTART LEVEL
+// ==========================================
+
+function start() {
+
+  idx = 0;
+  score = 0;
+  streak = 0;
+
+  render();
+
+}
+
+// ==========================================
+// MODE BUTTONS
+// ==========================================
+
+document.querySelectorAll(".mode")
+  .forEach(button => {
+
+    button.addEventListener("click", () => {
+
+      document.querySelectorAll(".mode")
+        .forEach(other => {
+          other.classList.remove("active");
+        });
+
+      button.classList.add("active");
+
+      mode = button.dataset.mode;
+
+      $("modeTitle").textContent =
+        button.querySelector("strong").textContent;
+
+      start();
+
+    });
+
+  });
+
+// ==========================================
+// RUN SQL BUTTON
+// ==========================================
+
+$("checkBtn").addEventListener(
+  "click",
+  check
+);
+
+// ==========================================
+// HINT BUTTON
+// ==========================================
+
+$("hintBtn").addEventListener(
+  "click",
+  () => {
+
+    $("feedback").className = "feedback";
+
+    $("feedback").textContent =
+      "💡 Start with SELECT, name the columns, " +
+      "add FROM " +
+      getTask().t +
+      ", then use WHERE only if the question " +
+      "filters records.";
+
+  }
+);
+
+// ==========================================
+// NEXT QUESTION
+// ==========================================
+
+$("nextBtn").addEventListener(
+  "click",
+  () => {
+
+    idx++;
+
+    if (idx >= tasks.length) {
+      end();
+    }
+
+    else {
+      render();
+    }
+
+  }
+);
+
+// ==========================================
+// RESTART BUTTON
+// ==========================================
+
+$("restartBtn").addEventListener(
+  "click",
+  start
+);
+
+// ==========================================
+// SHOW / HIDE REVISION GUIDE
+// ==========================================
+
+$("guideBtn").addEventListener(
+  "click",
+  () => {
+
+    const hidden =
+      $("guide").classList.toggle("hidden");
+
+    $("guideBtn").textContent =
+      hidden
+        ? "Show Guide"
+        : "Hide Guide";
+
+  }
+);
+
+// ==========================================
+// LAUNCH SQL QUEST
+// ==========================================
+
+start();
+
+</script>
+
+</body>
+</html>
