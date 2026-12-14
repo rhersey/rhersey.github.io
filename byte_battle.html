@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hersey's Byte Battle | GCSE Computer Science</title>
+
+<style>
+:root {
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #eef5ff;
+  background: #0a1026;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(
+    circle at 10% 0%, #27366a, #0a1026 55%
+  );
+}
+
+.wrap {
+  max-width: 1100px;
+  margin: auto;
+  padding: 24px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  font-weight: 900;
+  font-size: clamp(24px, 4vw, 38px);
+}
+
+.brand span { color: #62e7d7; }
+
+.tag { color: #a9b9d9; }
+
+.stats {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pill {
+  background: #24345b;
+  border: 1px solid #476092;
+  padding: 10px 16px;
+  border-radius: 30px;
+  font-weight: 800;
+}
+
+.hero {
+  background: linear-gradient(120deg, #1c2960, #402d75);
+  padding: 25px;
+  border: 1px solid #5769a8;
+  border-radius: 22px;
+  margin: 24px 0;
+  box-shadow: 0 15px 35px #0004;
+}
+
+.hero h1 {
+  margin: 0 0 8px;
+  font-size: 32px;
+}
+
+.hero p {
+  color: #d5def4;
+  line-height: 1.6;
+}
+
+.modes {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit, minmax(175px, 1fr)
+  );
+  gap: 12px;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.mode {
+  border: 1px solid #526397;
+  border-radius: 14px;
+  background: #1b2852;
+  color: white;
+  padding: 16px;
+  text-align: left;
+  min-height: 95px;
+  transition: 0.2s;
+}
+
+.mode:hover {
+  transform: translateY(-3px);
+  border-color: #6ef7db;
+}
+
+.mode strong {
+  display: block;
+  font-size: 17px;
+}
+
+.mode small {
+  display: block;
+  margin-top: 6px;
+  color: #bac9ed;
+}
+
+.mode.active {
+  border-color: #6ef7db;
+  background: #234c6c;
+  box-shadow: inset 0 0 0 1px #6ef7db;
+}
+
+.panel {
+  background: #131e3d;
+  border: 1px solid #344777;
+  border-radius: 20px;
+  padding: 24px;
+  margin-top: 20px;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.progress {
+  height: 12px;
+  border-radius: 20px;
+  background: #34446a;
+  overflow: hidden;
+  margin: 20px 0;
+}
+
+.progress div {
+  height: 100%;
+  background: linear-gradient(
+    90deg, #64e8d3, #b7fa6a
+  );
+  transition: width 0.3s;
+}
+
+.question {
+  font-size: clamp(21px, 3vw, 29px);
+  font-weight: 850;
+  margin: 20px 0;
+  line-height: 1.4;
+}
+
+.answers {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit, minmax(200px, 1fr)
+  );
+  gap: 12px;
+}
+
+.answer {
+  padding: 16px;
+  text-align: left;
+  background: #22315d;
+  color: white;
+  border: 2px solid #465a8b;
+  border-radius: 12px;
+  min-height: 60px;
+  font-weight: 700;
+  transition: 0.2s;
+}
+
+.answer:hover:not(:disabled) {
+  border-color: #7eeed9;
+  background: #304579;
+}
+
+.answer.correct {
+  background: #155b4b;
+  border-color: #61edb0;
+}
+
+.answer.wrong {
+  background: #68314b;
+  border-color: #ff8ba1;
+}
+
+.answer:disabled { cursor: default; }
+
+.feedback {
+  margin-top: 18px;
+  border-radius: 12px;
+  padding: 15px;
+  background: #293b64;
+  line-height: 1.6;
+}
+
+.feedback.good {
+  border-left: 5px solid #69edb5;
+}
+
+.feedback.bad {
+  border-left: 5px solid #ff8ca2;
+}
+
+.primary {
+  background: #72e8d4;
+  border: 0;
+  border-radius: 11px;
+  padding: 12px 20px;
+  color: #102844;
+  font-weight: 900;
+}
+
+.primary:hover { background: #a4fff0; }
+
+.secondary {
+  background: #33446e;
+  color: white;
+  border: 1px solid #6074a3;
+  border-radius: 11px;
+  padding: 12px 20px;
+}
+
+.actions {
+  margin-top: 18px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.hidden { display: none !important; }
+
+.reference {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit, minmax(165px, 1fr)
+  );
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.ref {
+  background: #1e2c53;
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.ref b {
+  display: block;
+  color: #7decd9;
+  margin-bottom: 5px;
+}
+
+.muted { color: #b9c8e6; }
+
+.note {
+  font-size: 13px;
+  color: #a7b6d5;
+  margin-top: 20px;
+  text-align: center;
+}
+
+input {
+  padding: 13px;
+  border: 2px solid #6d82ad;
+  background: #0c1833;
+  color: white;
+  border-radius: 10px;
+  font-size: 18px;
+  width: min(100%, 340px);
+}
+
+input:focus,
+button:focus-visible {
+  outline: 3px solid #f8d77d;
+  outline-offset: 2px;
+}
+
+#end { line-height: 1.7; }
+
+#end h2 {
+  font-size: 32px;
+  color: #72e8d4;
+}
+
+@media (max-width: 600px) {
+  .wrap { padding: 12px; }
+  .hero, .panel { padding: 18px; }
+  .answers { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrap">
+
+<header>
+  <div>
+    <div class="brand">
+      ⚡ Hersey's <span>BYTE BATTLE</span>
+    </div>
+    <div class="tag">
+      GCSE Computer Science • Data Units & Conversions
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="pill">
+      ⭐ <span id="score">0</span> pts
+    </div>
+    <div class="pill">
+      🔥 Streak: <span id="streak">0</span>
+    </div>
+    <div class="pill">
+      🏆 Best: <span id="best">0</span>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+
+  <h1>Become a Data-Size Champion! 🧠</h1>
+
+  <p>
+    Master bits, bytes, KB, MB, GB and TB.
+    Choose a challenge, answer questions,
+    build your streak and earn points.
+  </p>
+
+  <p>
+    This game uses the GCSE decimal convention:
+    <strong>1 KB = 1,000 bytes.</strong>
+  </p>
+
+  <div class="modes">
+
+    <button class="mode active" data-mode="units">
+      <strong>📚 Unit Match</strong>
+      <small>Order and identify data units</small>
+    </button>
+
+    <button class="mode" data-mode="convert">
+      <strong>🔄 Conversion Clash</strong>
+      <small>Calculate data sizes</small>
+    </button>
+
+    <button class="mode" data-mode="compare">
+      <strong>⚖️ Bigger or Smaller</strong>
+      <small>Compare file capacities</small>
+    </button>
+
+    <button class="mode" data-mode="exam">
+      <strong>📝 GCSE Exam Arena</strong>
+      <small>Apply your knowledge</small>
+    </button>
+
+  </div>
+</section>
+
+<main class="panel">
+
+  <div class="row">
+    <b id="modeTitle">📚 Unit Match</b>
+    <span class="muted" id="counter">
+      Question 1 of 10
+    </span>
+  </div>
+
+  <div class="progress">
+    <div id="bar" style="width:0%"></div>
+  </div>
+
+  <div id="play">
+
+    <div id="question" class="question"></div>
+
+    <div id="answers" class="answers"></div>
+
+    <div id="numberEntry" class="hidden">
+
+      <label for="numeric">
+        Your answer (number only):
+      </label>
+
+      <br><br>
+
+      <input
+        id="numeric"
+        type="number"
+        step="any"
+        placeholder="Enter your answer"
+      >
+
+      <div class="actions">
+        <button id="check" class="primary">
+          Check Answer
+        </button>
+      </div>
+
+    </div>
+
+    <div
+      id="feedback"
+      class="feedback hidden"
+      aria-live="polite">
+    </div>
+
+    <div class="actions">
+
+      <button id="next" class="primary hidden">
+        Next Question →
+      </button>
+
+      <button id="restart" class="secondary">
+        Restart Round ↻
+      </button>
+
+    </div>
+
+  </div>
+
+  <div id="end" class="hidden"></div>
+
+</main>
+
+<section class="panel">
+
+  <div class="row">
+
+    <h2 style="margin:0">📌 Quick Revision</h2>
+
+    <button
+      id="toggleRef"
+      class="secondary"
+      aria-expanded="true">
+      Hide Guide
+    </button>
+
+  </div>
+
+  <div id="guide">
+
+    <div class="reference">
+
+      <div class="ref">
+        <b>1 byte</b>
+        8 bits
+      </div>
+
+      <div class="ref">
+        <b>1 KB</b>
+        1,000 bytes
+      </div>
+
+      <div class="ref">
+        <b>1 MB</b>
+        1,000 KB
+      </div>
+
+      <div class="ref">
+        <b>1 GB</b>
+        1,000 MB
+      </div>
+
+      <div class="ref">
+        <b>1 TB</b>
+        1,000 GB
+      </div>
+
+    </div>
+
+    <p class="muted">
+      <strong>Converting to smaller units:</strong>
+      Multiply by 1,000 for each step.
+    </p>
+
+    <p class="muted">
+      <strong>Converting to larger units:</strong>
+      Divide by 1,000 for each step.
+    </p>
+
+    <p class="muted">
+      <strong>Bits and bytes:</strong>
+      Multiply or divide by 8.
+    </p>
+
+    <p class="muted">
+      Note: Binary prefixes such as KiB and MiB
+      use 1,024 instead of 1,000.
+    </p>
+
+  </div>
+
+</section>
+
+<p class="note">
+  ⚡ Hersey's GCSE Computer Science Revision Games
+  <br>
+  All questions generated locally • No sign-in required
+</p>
+
+</div>
+
+<script>
+"use strict";
+
+// ==========================================
+// BYTE BATTLE GAME ENGINE
+// ==========================================
+
+const $ = id => document.getElementById(id);
+
+const names = {
+  units: "📚 Unit Match",
+  convert: "🔄 Conversion Clash",
+  compare: "⚖️ Bigger or Smaller",
+  exam: "📝 GCSE Exam Arena"
+};
+
+const units = [
+  "bit",
+  "byte",
+  "KB",
+  "MB",
+  "GB",
+  "TB"
+];
+
+const values = [
+  1 / 8,
+  1,
+  1000,
+  1000000,
+  1000000000,
+  1000000000000
+];
+
+let mode = "units";
+let questions = [];
+let index = 0;
+let score = 0;
+let streak = 0;
+let answered = false;
+let best = 0;
+
+// ==========================================
+// LOCAL

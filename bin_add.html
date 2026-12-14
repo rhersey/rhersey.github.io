@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GCSE Binary Addition Challenge</title>
+
+<style>
+:root{
+--bg:#0f172a;
+--card:#1e293b;
+--card2:#334155;
+--cyan:#06b6d4;
+--purple:#8b5cf6;
+--green:#22c55e;
+--red:#ef4444;
+--gold:#f59e0b;
+--text:#f8fafc;
+}
+
+*{
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+margin:0;
+background:linear-gradient(135deg,#0f172a,#1e1b4b,#0f172a);
+color:var(--text);
+min-height:100vh;
+overflow-x:hidden;
+}
+
+.binary-bg{
+position:fixed;
+inset:0;
+pointer-events:none;
+opacity:.08;
+font-size:22px;
+line-height:22px;
+overflow:hidden;
+}
+
+.container{
+max-width:1000px;
+margin:auto;
+padding:20px;
+}
+
+.card{
+background:rgba(30,41,59,.9);
+border:1px solid rgba(255,255,255,.1);
+backdrop-filter:blur(8px);
+border-radius:20px;
+padding:25px;
+box-shadow:0 0 30px rgba(0,0,0,.3);
+}
+
+h1{
+text-align:center;
+font-size:3rem;
+margin-bottom:10px;
+background:linear-gradient(90deg,var(--cyan),var(--purple));
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.subtitle{
+text-align:center;
+color:#cbd5e1;
+margin-bottom:30px;
+}
+
+.difficulty-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+}
+
+.diff-btn{
+background:linear-gradient(135deg,var(--cyan),var(--purple));
+border:none;
+padding:25px;
+color:white;
+font-size:1.2rem;
+border-radius:15px;
+cursor:pointer;
+font-weight:bold;
+transition:.3s;
+}
+
+.diff-btn:hover{
+transform:translateY(-5px);
+box-shadow:0 10px 20px rgba(0,0,0,.4);
+}
+
+.hidden{
+display:none;
+}
+
+.topbar{
+display:flex;
+flex-wrap:wrap;
+justify-content:space-between;
+gap:10px;
+margin-bottom:20px;
+}
+
+.stat{
+background:var(--card2);
+padding:15px;
+border-radius:12px;
+text-align:center;
+min-width:100px;
+}
+
+.stat-value{
+font-size:1.6rem;
+font-weight:bold;
+}
+
+.question{
+text-align:center;
+margin:20px 0;
+font-size:1.2rem;
+}
+
+.row{
+display:flex;
+justify-content:center;
+margin:4px 0;
+}
+
+.bit{
+width:55px;
+height:55px;
+margin:2px;
+border-radius:10px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:1.8rem;
+font-weight:bold;
+}
+
+.number-bit{
+background:#475569;
+}
+
+.answer-bit{
+background:white;
+color:black;
+cursor:pointer;
+border:3px solid var(--cyan);
+transition:.2s;
+}
+
+.answer-bit:hover{
+transform:scale(1.05);
+}
+
+.carry-bit{
+background:transparent;
+border:2px dashed #64748b;
+cursor:pointer;
+color:#94a3b8;
+}
+
+.buttons{
+display:flex;
+justify-content:center;
+gap:15px;
+margin-top:25px;
+flex-wrap:wrap;
+}
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:10px;
+font-size:1rem;
+font-weight:bold;
+cursor:pointer;
+}
+
+.submit{
+background:var(--green);
+color:white;
+}
+
+.clear{
+background:#64748b;
+color:white;
+}
+
+.message{
+text-align:center;
+font-size:1.2rem;
+margin-top:15px;
+font-weight:bold;
+}
+
+.correct{
+color:var(--green);
+}
+
+.wrong{
+color:var(--red);
+}
+
+.progress{
+height:20px;
+background:#334155;
+border-radius:50px;
+overflow:hidden;
+margin-top:10px;
+}
+
+.progress-fill{
+height:100%;
+width:0%;
+background:linear-gradient(90deg,var(--cyan),var(--purple));
+transition:.5s;
+}
+
+.badge{
+text-align:center;
+font-size:1.2rem;
+color:var(--gold);
+height:30px;
+margin-top:10px;
+}
+
+.tip{
+margin-top:20px;
+padding:15px;
+background:#1e293b;
+border-left:5px solid var(--cyan);
+border-radius:10px;
+}
+
+.overflow-box{
+margin-top:20px;
+text-align:center;
+}
+
+@media(max-width:800px){
+.bit{
+width:38px;
+height:38px;
+font-size:1.2rem;
+}
+h1{
+font-size:2rem;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="binary-bg">
+1011010010110100101101001011010010110100101101001011010010110100
+<br>0101101001011010010110100101101001011010010110100101101001011010
+<br>1010010110100101101001011010010110100101101001011010010110100101
+</div>
+
+<div class="container">
+
+<div id="menu" class="card">
+<h1>Binary Addition Challenge</h1>
+<div class="subtitle">
+GCSE Computer Science • Build a streak • Beat your best score
+</div>
+
+<div class="difficulty-grid">
+<button class="diff-btn" onclick="startGame(4)">
+4-Bit Challenge
+</button>
+
+<button class="diff-btn" onclick="startGame(8)">
+8-Bit Challenge
+</button>
+</div>
+
+<div class="tip">
+💡 Add from right to left. 1+1=10 in binary (write 0 carry 1).
+</div>
+
+</div>
+
+<div id="game" class="hidden">
+
+<div class="topbar">
+<div class="stat">
+<div>Score</div>
+<div id="score" class="stat-value">0</div>
+</div>
+
+<div class="stat">
+<div>Streak</div>
+<div id="streak" class="stat-value">0</div>
+</div>
+
+<div class="stat">
+<div>Level</div>
+<div id="level" class="stat-value">1</div>
+</div>
+
+<div class="stat">
+<div>Time</div>
+<div id="timer" class="stat-value">45</div>
+</div>
+</div>
+
+<div class="card">
+
+<div id="questionText" class="question"></div>
+
+<div id="number1" class="row"></div>
+<div id="number2" class="row"></div>
+
+<hr>
+
+<div id="answerRow" class="row"></div>
+
+<div id="carryRow" class="row"></div>
+
+<div class="overflow-box">
+<label>
+<input type="checkbox" id="overflow">
+ Overflow Error
+</label>
+</div>
+
+<div class="buttons">
+<button class="clear" onclick="clearAnswer()">Clear</button>
+<button class="submit" onclick="checkAnswer()">Submit</button>
+</div>
+
+<div id="message" class="message"></div>
+
+<div class="progress">
+<div id="xp" class="progress-fill"></div>
+</div>
+
+<div id="badge" class="badge"></div>
+
+<div class="tip" id="tipArea">
+💡 Carry row is optional working space.
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+let bits=4;
+let score=0;
+let streak=0;
+let level=1;
+let xp=0;
+let timeLeft=45;
+let timer;
+
+let a=0;
+let b=0;
+let answer=0;
+
+const tips=[
+"Overflow occurs when a result needs more bits than available.",
+"Always add from right to left.",
+"1+1 = 10 in binary.",
+"1+1+1 = 11 in binary.",
+"Carries move one column left."
+];
+
+function startGame(b){
+
+bits=b;
+
+document.getElementById("menu").classList.add("hidden");
+document.getElementById("game").classList.remove("hidden");
+
+timeLeft=(bits===4)?45:25;
+
+startTimer();
+newQuestion();
+}
+
+function startTimer(){
+
+clearInterval(timer);
+
+timer=setInterval(()=>{
+
+timeLeft--;
+document.getElementById("timer").textContent=timeLeft;
+
+if(timeLeft<=0){
+
+clearInterval(timer);
+
+alert(
+"Time Up!\n\nScore: "+score+
+"\nBest Streak: "+streak
+);
+
+location.reload();
+}
+
+},1000);
+}
+
+function randomBinary(bits){
+
+return Math.floor(Math.random()*Math.pow(2,bits));
+}
+
+function newQuestion(){
+
+a=randomBinary(bits);
+b=randomBinary(bits);
+
+answer=a+b;
+
+document.getElementById("questionText").innerHTML=
+`Add <strong>${toBinary(a)}</strong> + <strong>${toBinary(b)}</strong>`;
+
+renderNumber("number1",toBinary(a),"number-bit");
+renderNumber("number2",toBinary(b),"number-bit");
+
+createAnswerRow();
+
+document.getElementById("overflow").checked=false;
+document.getElementById("message").textContent="";
+document.getElementById("badge").textContent="";
+
+document.getElementById("tipArea").innerHTML=
+"💡 "+tips[Math.floor(Math.random()*tips.length)];
+}
+
+function createAnswerRow(){
+
+let answerRow=document.getElementById("answerRow");
+let carryRow=document.getElementById("carryRow");
+
+answerRow.innerHTML="";
+carryRow.innerHTML="";
+
+for(let i=0;i<bits;i++){
+
+let bit=document.createElement("div");
+bit.className="bit answer-bit";
+bit.textContent="0";
+
+bit.onclick=()=>{
+bit.textContent=bit.textContent==="0"?"1":"0";
+};
+
+answerRow.appendChild(bit);
+
+let carry=document.createElement("div");
+carry.className="bit carry-bit";
+carry.textContent="0";
+
+carry.onclick=()=>{
+carry.textContent=carry.textContent==="0"?"1":"0";
+};
+
+carryRow.appendChild(carry);
+
+}
+}
+
+function renderNumber(id,binary,cls){
+
+let row=document.getElementById(id);
+row.innerHTML="";
+
+for(let digit of binary){
+
+let div=document.createElement("div");
+div.className="bit "+cls;
+div.textContent=digit;
+
+row.appendChild(div);
+}
+}
+
+function clearAnswer(){
+
+document.querySelectorAll(".answer-bit").forEach(b=>{
+b.textContent="0";
+});
+
+document.querySelectorAll(".carry-bit").forEach(b=>{
+b.textContent="0";
+});
+}
+
+function getAnswer(){
+
+let val="";
+
+document.querySelectorAll(".answer-bit").forEach(b=>{
+val+=b.textContent;
+});
+
+return val;
+}
+
+function checkAnswer(){
+
+let user=getAnswer();
+
+let correctBinary=
+(answer % Math.pow(2,bits))
+.toString(2)
+.padStart(bits,"0");
+
+let overflowRequired=
+answer >= Math.pow(2,bits);
+
+let overflowChecked=
+document.getElementById("overflow").checked;
+
+if(
+user===correctBinary &&
+overflowRequired===overflowChecked
+){
+
+score+=10;
+streak++;
+
+if(streak%3===0){
+timeLeft+=5;
+}
+
+xp+=10;
+
+if(xp>=100){
+xp=0;
+level++;
+}
+
+document.getElementById("message").className=
+"message correct";
+
+document.getElementById("message").textContent=
+"✅ Correct!";
+
+if(streak===3){
+document.getElementById("badge").textContent=
+"⭐ Binary Apprentice";
+}
+
+if(streak===5){
+document.getElementById("badge").textContent=
+"⭐⭐ Binary Expert";
+}
+
+if(streak===10){
+document.getElementById("badge").textContent=
+"👑 Binary Master";
+}
+
+}
+else{
+
+streak=0;
+
+document.getElementById("message").className=
+"message wrong";
+
+document.getElementById("message").innerHTML=
+`❌ Correct answer: ${correctBinary}
+${overflowRequired ? " (Overflow!)" : ""}`;
+}
+
+updateStats();
+
+setTimeout(newQuestion,1500);
+}
+
+function updateStats(){
+
+document.getElementById("score").textContent=score;
+document.getElementById("streak").textContent=streak;
+document.getElementById("level").textContent=level;
+
+document.getElementById("xp").style.width=xp+"%";
+}
+
+function toBinary(num){
+
+return num
+.toString(2)
+.padStart(bits,"0");
+}
+
+</script>
+
+</body>
+</html>
