@@ -7,24 +7,24 @@
 
 <style>
 :root {
-  font-family: system-ui, "Segoe UI", sans-serif;
+  font-family: "Segoe UI", Arial, sans-serif;
   color: #eaf7ff;
   background: #070d22;
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
-  background: radial-gradient(
-    circle at top,
-    #223b75,
-    #070d22 65%
-  );
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top, #223b75, #070d22 70%);
 }
 
 .shell {
-  max-width: 1120px;
+  max-width: 1150px;
   margin: auto;
   padding: 18px;
 }
@@ -32,25 +32,30 @@ body {
 .top {
   display: flex;
   justify-content: space-between;
-  gap: 15px;
   align-items: center;
+  gap: 15px;
   flex-wrap: wrap;
 }
 
 .logo {
-  font-size: clamp(24px, 4vw, 40px);
+  font-size: clamp(25px, 4vw, 42px);
   font-weight: 1000;
   letter-spacing: 1px;
 }
 
-.logo span { color: #62f8db; }
+.logo span {
+  color: #62f8db;
+}
 
-.sub { color: #b6c9ed; }
+.sub {
+  color: #b6c9ed;
+  margin-top: 5px;
+}
 
 .stats {
   display: flex;
-  flex-wrap: wrap;
   gap: 8px;
+  flex-wrap: wrap;
 }
 
 .chip {
@@ -68,7 +73,7 @@ body {
   padding: 16px;
   margin: 17px 0;
   display: flex;
-  gap: 16px;
+  gap: 15px;
   align-items: end;
   flex-wrap: wrap;
 }
@@ -76,16 +81,17 @@ body {
 label {
   display: block;
   font-weight: 800;
-  margin-bottom: 5px;
+  margin-bottom: 6px;
 }
 
 select {
   background: #0d1935;
   color: white;
   border: 1px solid #7491c0;
-  padding: 10px;
+  padding: 11px;
   border-radius: 9px;
   font: inherit;
+  max-width: 100%;
 }
 
 button {
@@ -108,7 +114,9 @@ select:focus-visible {
   font-weight: 950;
 }
 
-.primary:hover { background: #a7ffe7; }
+.primary:hover {
+  background: #a7ffe7;
+}
 
 .secondary {
   background: #334c7e;
@@ -116,6 +124,11 @@ select:focus-visible {
   border: 1px solid #6888bd;
   padding: 11px 15px;
   border-radius: 10px;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
 .game {
@@ -127,35 +140,42 @@ select:focus-visible {
 }
 
 .mission {
-  background: linear-gradient(
-    90deg,
-    #20386b,
-    #3b246b
-  );
-  padding: 15px 20px;
+  background:
+    linear-gradient(90deg, #20386b, #3b246b);
+  padding: 16px 20px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   flex-wrap: wrap;
 }
 
-.mission small { color: #bfd2fa; }
+.mission small {
+  color: #bfd2fa;
+}
 
 .target {
   font-size: clamp(19px, 3vw, 29px);
   font-weight: 950;
+  margin-top: 5px;
+}
+
+.level {
+  font-size: 18px;
+  font-weight: 900;
+  color: #ffe58a;
 }
 
 .arena {
-  height: 390px;
+  height: 400px;
   position: relative;
   overflow: hidden;
-  background: radial-gradient(
-    circle at 50% 100%,
-    #122b53,
-    #071329 65%
-  );
+  background:
+    radial-gradient(
+      circle at 50% 100%,
+      #122b53,
+      #071329 65%
+    );
 }
 
 .arena::before {
@@ -163,50 +183,53 @@ select:focus-visible {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background-image: radial-gradient(
-    #d7eaff 1px,
-    transparent 1px
-  );
+  background-image:
+    radial-gradient(#d7eaff 1px, transparent 1px);
   background-size: 43px 47px;
   opacity: 0.23;
 }
 
 .ship {
   position: absolute;
-  bottom: 13px;
+  bottom: 12px;
   left: 50%;
   transform: translateX(-50%);
-  font-size: 38px;
+  font-size: 42px;
   filter: drop-shadow(0 0 15px #68edfc);
   pointer-events: none;
+  z-index: 2;
 }
 
 .enemy {
   position: absolute;
   transform: translate(-50%, -50%);
-  width: 100px;
-  min-height: 62px;
+  width: 120px;
+  min-height: 65px;
   border: 2px solid #9c87ff;
   border-radius: 18px;
-  background: linear-gradient(
-    #402c7e,
-    #192d62
-  );
+  background:
+    linear-gradient(#402c7e, #192d62);
   color: white;
-  font-size: 19px;
+  font-size: 18px;
   font-weight: 950;
   box-shadow: 0 0 17px #885bff80;
   display: flex;
   align-items: center;
   justify-content: center;
   transition: background 0.15s;
+  z-index: 1;
+  padding: 8px;
+  overflow-wrap: anywhere;
+  text-align: center;
+  touch-action: manipulation;
 }
 
 .enemy::before {
   content: "👾";
   position: absolute;
-  top: -17px;
-  left: 40px;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
   font-size: 22px;
 }
 
@@ -232,16 +255,35 @@ select:focus-visible {
   box-shadow: 0 0 14px #65ffe0;
   border-radius: 5px;
   pointer-events: none;
+  z-index: 3;
   animation: zap 0.22s ease-out forwards;
 }
 
 @keyframes zap {
   from {
-    height: 0;
     opacity: 1;
   }
   to {
-    height: 250px;
+    opacity: 0;
+  }
+}
+
+.explosion {
+  position: absolute;
+  font-size: 38px;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  animation: explode 0.45s forwards;
+  z-index: 4;
+}
+
+@keyframes explode {
+  from {
+    transform: translate(-50%, -50%) scale(0.5);
+    opacity: 1;
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1.8);
     opacity: 0;
   }
 }
@@ -252,7 +294,7 @@ select:focus-visible {
   justify-content: space-between;
   gap: 10px;
   flex-wrap: wrap;
-  padding: 14px 18px;
+  padding: 15px 18px;
   background: #102047;
 }
 
@@ -261,41 +303,48 @@ select:focus-visible {
   min-height: 28px;
 }
 
-.good { color: #7bffba; }
-.bad { color: #ff9eb3; }
+.good {
+  color: #7bffba;
+}
+
+.bad {
+  color: #ff9eb3;
+}
 
 .help {
   background: #142349;
   border: 1px solid #3a588b;
   border-radius: 18px;
   margin-top: 16px;
-  padding: 17px;
+  padding: 18px;
   line-height: 1.6;
 }
 
-.help h2 { margin: 0 0 6px; }
+.help h2 {
+  margin: 0 0 8px;
+}
 
 .guide {
   display: grid;
-  grid-template-columns: repeat(
-    auto-fit,
-    minmax(160px, 1fr)
-  );
-  gap: 9px;
+  grid-template-columns:
+    repeat(auto-fit, minmax(170px, 1fr));
+  gap: 10px;
 }
 
 .tile {
   background: #233b6a;
-  border-radius: 9px;
-  padding: 10px;
+  border-radius: 10px;
+  padding: 12px;
 }
 
-.tile strong { color: #7cf6df; }
+.tile strong {
+  color: #7cf6df;
+}
 
 #overlay {
   position: absolute;
   inset: 0;
-  background: #071329e8;
+  background: #071329ee;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -315,20 +364,37 @@ select:focus-visible {
   line-height: 1.6;
 }
 
-.hidden { display: none !important; }
+.hidden {
+  display: none !important;
+}
 
-@media (max-width: 600px) {
-  .arena { height: 340px; }
+.progress {
+  width: 100%;
+  height: 8px;
+  background: #263d6d;
+}
 
-  .enemy {
-    width: 79px;
-    font-size: 16px;
-    min-height: 55px;
+.progressFill {
+  width: 0%;
+  height: 100%;
+  background: #6ff3ce;
+  transition: width 0.2s;
+}
+
+@media(max-width:600px) {
+  .arena {
+    height: 350px;
   }
 
-  .enemy::before { left: 29px; }
+  .enemy {
+    width: 29%;
+    min-height: 58px;
+    font-size: 14px;
+  }
 
-  .setup { align-items: stretch; }
+  .setup {
+    align-items: stretch;
+  }
 
   .setup > div {
     flex: 1 1 140px;
@@ -343,94 +409,1026 @@ select:focus-visible {
 
 <header class="top">
 
-  <div>
-    <div class="logo">
-      🚀 HERSEY'S <span>HEX INVADERS</span>
-    </div>
-    <div class="sub">
-      GCSE Computer Science • Denary • Binary • Hexadecimal
-    </div>
+<div>
+  <div class="logo">
+    🚀 HERSEY'S <span>HEX INVADERS</span>
   </div>
 
-  <div class="stats">
-    <div class="chip">
-      ⭐ <span id="score">0</span>
-    </div>
-    <div class="chip">
-      ❤️ <span id="lives">3</span>
-    </div>
-    <div class="chip">
-      🔥 <span id="streak">0</span>
-    </div>
-    <div class="chip">
-      🏆 <span id="best">0</span>
-    </div>
+  <div class="sub">
+    GCSE Computer Science • Denary • Binary • Hexadecimal
   </div>
+</div>
+
+<div class="stats">
+  <div class="chip">⭐ <span id="score">0</span></div>
+  <div class="chip">❤️ <span id="lives">3</span></div>
+  <div class="chip">🔥 <span id="streak">0</span></div>
+  <div class="chip">🏆 <span id="best">0</span></div>
+</div>
 
 </header>
 
 <section class="setup">
 
-  <div>
-    <label for="difficulty">Difficulty</label>
-    <select id="difficulty">
-      <option value="easy">🟢 Cadet (0–15)</option>
-      <option value="medium" selected>
-        🟡 Pilot (0–255)
-      </option>
-      <option value="hard">
-        🔴 Commander (0–65535)
-      </option>
-    </select>
-  </div>
+<div>
+<label for="difficulty">Difficulty</label>
+<select id="difficulty">
+  <option value="easy">🟢 Cadet (0–15)</option>
+  <option value="medium" selected>🟡 Pilot (0–255)</option>
+  <option value="hard">🔴 Commander (0–65535)</option>
+</select>
+</div>
 
-  <div>
-    <label for="missionType">
-      Conversion Mission
-    </label>
+<div>
+<label for="missionType">Conversion Mission</label>
+<select id="missionType">
+  <option value="mixed">🎲 Mixed Conversions</option>
+  <option value="denary-hex">Denary ↔ Hex</option>
+  <option value="denary-binary">Denary ↔ Binary</option>
+  <option value="binary-hex">Binary ↔ Hex</option>
+</select>
+</div>
 
-    <select id="missionType">
-      <option value="mixed">
-        🎲 Mixed Conversions
-      </option>
-      <option value="denary-hex">
-        Denary ↔ Hex
-      </option>
-      <option value="denary-binary">
-        Denary ↔ Binary
-      </option>
-      <option value="binary-hex">
-        Binary ↔ Hex
-      </option>
-    </select>
-  </div>
+<div>
+<label for="speed">Invader Speed</label>
+<select id="speed">
+  <option value="relaxed">Training</option>
+  <option value="normal" selected>Arcade</option>
+  <option value="fast">Hyperdrive</option>
+</select>
+</div>
 
-  <div>
-    <label for="speed">Invader Speed</label>
+<button id="start" class="primary">
+  ▶ Start Mission
+</button>
 
-    <select id="speed">
-      <option value="relaxed">Training</option>
-      <option value="normal" selected>Arcade</option>
-      <option value="fast">Hyperdrive</option>
-    </select>
-  </div>
-
-  <button id="start" class="primary">
-    ▶ Start Mission
-  </button>
-
-  <button id="pause" class="secondary" disabled>
-    ⏸ Pause
-  </button>
+<button id="pause" class="secondary" disabled>
+  ⏸ Pause
+</button>
 
 </section>
 
 <section class="game">
 
-  <div class="mission">
+<div class="mission">
 
-    <div>
-      <small>MISSION TARGET</small>
-      <div class="target" id="target">
-        Choose your mission and launch!
-      </
+<div>
+<small>MISSION TARGET</small>
+<div class="target" id="target">
+  Choose your mission and launch!
+</div>
+</div>
+
+<div class="level">
+  WAVE <span id="wave">1</span>
+</div>
+
+</div>
+
+<div class="progress">
+<div class="progressFill" id="progressFill"></div>
+</div>
+
+<div class="arena" id="arena">
+
+<div class="ship" id="ship">🚀</div>
+
+<div id="overlay">
+
+<h2>👾 HEX INVADERS</h2>
+
+<p>
+Convert between denary, binary and hexadecimal.
+Find the correct invader and click to fire!
+</p>
+
+<p>
+Correct answers earn points.
+Wrong answers cost lives.
+Don't let the invaders reach your ship!
+</p>
+
+<button class="primary" id="overlayStart">
+  🚀 LAUNCH MISSION
+</button>
+
+</div>
+
+</div>
+
+<div class="bottom">
+
+<div class="feedback" id="feedback">
+  Ready for launch!
+</div>
+
+<div>
+  🎯 Hits:
+  <strong id="hits">0</strong>
+</div>
+
+</div>
+
+</section>
+
+<section class="help">
+
+<h2>🧠 GCSE Computer Science Mission Guide</h2>
+
+<div class="guide">
+
+<div class="tile">
+<strong>Denary</strong><br>
+Base 10 numbers.<br>
+Example: 15
+</div>
+
+<div class="tile">
+<strong>Binary</strong><br>
+Base 2 numbers.<br>
+Example: 1111
+</div>
+
+<div class="tile">
+<strong>Hexadecimal</strong><br>
+Base 16 numbers.<br>
+Example: F
+</div>
+
+<div class="tile">
+<strong>Example Conversion</strong><br>
+Denary 26<br>
+Binary 00011010<br>
+Hexadecimal 1A
+</div>
+
+</div>
+
+<p>
+<strong>How to play:</strong>
+Read the conversion target at the top.
+Three invaders appear, each showing a possible answer.
+Click the correct invader to destroy it.
+Survive as many waves as possible!
+</p>
+
+</section>
+
+</div>
+
+<script>
+"use strict";
+
+/* =========================================
+   HERSEY'S HEX INVADERS
+   Complete GCSE Computer Science Game
+========================================= */
+
+const $ = id => document.getElementById(id);
+
+const arena = $("arena");
+const target = $("target");
+const feedback = $("feedback");
+const overlay = $("overlay");
+
+const scoreDisplay = $("score");
+const livesDisplay = $("lives");
+const streakDisplay = $("streak");
+const bestDisplay = $("best");
+const waveDisplay = $("wave");
+const hitsDisplay = $("hits");
+const progressFill = $("progressFill");
+
+const startButton = $("start");
+const pauseButton = $("pause");
+const overlayStart = $("overlayStart");
+
+const difficultySelect = $("difficulty");
+const missionSelect = $("missionType");
+const speedSelect = $("speed");
+
+let score = 0;
+let lives = 3;
+let streak = 0;
+let hits = 0;
+let wave = 1;
+
+let best = 0;
+
+try {
+  best = Number(
+    localStorage.getItem("hexInvadersBest") || 0
+  );
+} catch (e) {
+  best = 0;
+}
+
+if (!Number.isFinite(best) || best < 0) {
+  best = 0;
+}
+
+bestDisplay.textContent = best;
+
+let running = false;
+let paused = false;
+let locked = false;
+
+let enemies = [];
+let animationId = null;
+let lastFrame = 0;
+
+let currentAnswer = "";
+let currentValue = 0;
+
+let spawnY = 65;
+let speedMultiplier = 1;
+
+let waveDelay = null;
+
+/* =========================================
+   NUMBER CONVERSION
+========================================= */
+
+function toBinary(number) {
+  return number.toString(2);
+}
+
+function toHex(number) {
+  return number.toString(16).toUpperCase();
+}
+
+function formatValue(number, base) {
+
+  if (base === "denary") {
+    return String(number);
+  }
+
+  if (base === "binary") {
+    return toBinary(number);
+  }
+
+  if (base === "hex") {
+    return toHex(number);
+  }
+
+  return String(number);
+}
+
+function baseName(base) {
+  if (base === "denary") return "DENARY";
+  if (base === "binary") return "BINARY";
+  return "HEXADECIMAL";
+}
+
+/* =========================================
+   RANDOM NUMBER GENERATION
+========================================= */
+
+function randomInt(min, max) {
+  return Math.floor(
+    Math.random() * (max - min + 1)
+  ) + min;
+}
+
+function shuffle(array) {
+
+  for (let i = array.length - 1; i > 0; i--) {
+
+    const j = randomInt(0, i);
+
+    [array[i], array[j]] =
+      [array[j], array[i]];
+
+  }
+
+  return array;
+}
+
+function getMaximumValue() {
+
+  const difficulty = difficultySelect.value;
+
+  if (difficulty === "easy") return 15;
+  if (difficulty === "medium") return 255;
+
+  return 65535;
+}
+
+/* =========================================
+   MISSION GENERATION
+========================================= */
+
+function getConversionPair() {
+
+  const mission = missionSelect.value;
+
+  let pairs = [];
+
+  if (mission === "denary-hex") {
+
+    pairs = [
+      ["denary", "hex"],
+      ["hex", "denary"]
+    ];
+
+  } else if (mission === "denary-binary") {
+
+    pairs = [
+      ["denary", "binary"],
+      ["binary", "denary"]
+    ];
+
+  } else if (mission === "binary-hex") {
+
+    pairs = [
+      ["binary", "hex"],
+      ["hex", "binary"]
+    ];
+
+  } else {
+
+    pairs = [
+      ["denary", "hex"],
+      ["hex", "denary"],
+      ["denary", "binary"],
+      ["binary", "denary"],
+      ["binary", "hex"],
+      ["hex", "binary"]
+    ];
+
+  }
+
+  return pairs[randomInt(0, pairs.length - 1)];
+}
+
+function generateMission() {
+
+  const max = getMaximumValue();
+
+  currentValue = randomInt(0, max);
+
+  const pair = getConversionPair();
+
+  const fromBase = pair[0];
+  const toBase = pair[1];
+
+  const questionValue =
+    formatValue(currentValue, fromBase);
+
+  currentAnswer =
+    formatValue(currentValue, toBase);
+
+  target.textContent =
+    "Convert " +
+    questionValue +
+    " (" + baseName(fromBase) + ")" +
+    " → " +
+    baseName(toBase);
+
+  const answers = [currentAnswer];
+
+  const usedValues = new Set([currentValue]);
+
+  while (answers.length < 3) {
+
+    let wrongValue = randomInt(0, max);
+
+    if (usedValues.has(wrongValue)) {
+      continue;
+    }
+
+    usedValues.add(wrongValue);
+
+    answers.push(
+      formatValue(wrongValue, toBase)
+    );
+
+  }
+
+  shuffle(answers);
+
+  return answers;
+}
+
+/* =========================================
+   ENEMY CREATION
+========================================= */
+
+function removeEnemies() {
+
+  enemies.forEach(enemy => {
+    enemy.element.remove();
+  });
+
+  enemies = [];
+}
+
+function createEnemies(answers) {
+
+  removeEnemies();
+
+  const positions = [18, 50, 82];
+
+  answers.forEach((answer, index) => {
+
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.className = "enemy";
+
+    button.textContent = answer;
+
+    button.style.left = positions[index] + "%";
+    button.style.top = spawnY + "px";
+
+    button.setAttribute(
+      "aria-label",
+      "Fire at " + answer
+    );
+
+    arena.appendChild(button);
+
+    const enemy = {
+      element: button,
+      answer: answer,
+      x: positions[index],
+      y: spawnY
+    };
+
+    enemies.push(enemy);
+
+    button.addEventListener("click", () => {
+      fireAt(enemy);
+    });
+
+  });
+
+}
+
+/* =========================================
+   LASER EFFECT
+========================================= */
+
+function createLaser(enemy) {
+
+  const ship = $("ship");
+
+  const arenaRect = arena.getBoundingClientRect();
+
+  const shipRect = ship.getBoundingClientRect();
+
+  const enemyRect =
+    enemy.element.getBoundingClientRect();
+
+  const startX =
+    shipRect.left +
+    shipRect.width / 2 -
+    arenaRect.left;
+
+  const startY =
+    shipRect.top -
+    arenaRect.top;
+
+  const endX =
+    enemyRect.left +
+    enemyRect.width / 2 -
+    arenaRect.left;
+
+  const endY =
+    enemyRect.top +
+    enemyRect.height / 2 -
+    arenaRect.top;
+
+  const dx = endX - startX;
+  const dy = endY - startY;
+
+  const length = Math.sqrt(dx * dx + dy * dy);
+
+  const laser = document.createElement("div");
+
+  laser.className = "laser";
+
+  laser.style.left = startX + "px";
+  laser.style.top = startY + "px";
+
+  laser.style.height = length + "px";
+
+  laser.style.transformOrigin = "top center";
+
+  const angle =
+    Math.atan2(-dx, -dy) * 180 / Math.PI;
+
+  laser.style.transform =
+    "rotate(" + angle + "deg)";
+
+  arena.appendChild(laser);
+
+  setTimeout(() => laser.remove(), 230);
+
+}
+
+function createExplosion(enemy, success) {
+
+  const explosion = document.createElement("div");
+
+  explosion.className = "explosion";
+
+  explosion.textContent =
+    success ? "💥" : "❌";
+
+  explosion.style.left = enemy.x + "%";
+  explosion.style.top = enemy.y + "px";
+
+  arena.appendChild(explosion);
+
+  setTimeout(() => explosion.remove(), 450);
+
+}
+
+/* =========================================
+   SCORING
+========================================= */
+
+function updateDisplay() {
+
+  scoreDisplay.textContent = score;
+  livesDisplay.textContent = lives;
+  streakDisplay.textContent = streak;
+  hitsDisplay.textContent = hits;
+  waveDisplay.textContent = wave;
+
+  if (score > best) {
+
+    best = score;
+
+    bestDisplay.textContent = best;
+
+    try {
+      localStorage.setItem(
+        "hexInvadersBest",
+        String(best)
+      );
+    } catch (e) {
+      // Game continues if storage is unavailable.
+    }
+
+  }
+
+}
+
+function showFeedback(message, success) {
+
+  feedback.textContent = message;
+
+  feedback.className =
+    "feedback " + (success ? "good" : "bad");
+
+}
+
+function loseLife(message) {
+
+  if (!running) return;
+
+  lives--;
+
+  streak = 0;
+
+  showFeedback(message, false);
+
+  updateDisplay();
+
+  if (lives <= 0) {
+    endGame();
+  }
+
+}
+
+/* =========================================
+   FIRING AT INVADERS
+========================================= */
+
+function fireAt(enemy) {
+
+  if (!running || paused || locked) {
+    return;
+  }
+
+  locked = true;
+
+  createLaser(enemy);
+
+  const correct =
+    enemy.answer === currentAnswer;
+
+  createExplosion(enemy, correct);
+
+  if (correct) {
+
+    enemy.element.classList.add("hit");
+
+    streak++;
+    hits++;
+
+    const points =
+      100 +
+      Math.min(streak, 10) * 20;
+
+    score += points;
+
+    showFeedback(
+      "🎯 DIRECT HIT! +" +
+      points +
+      " points! " +
+      "Streak: " + streak,
+      true
+    );
+
+  } else {
+
+    enemy.element.classList.add("miss");
+
+    loseLife(
+      "❌ Incorrect! Correct answer: " +
+      currentAnswer
+    );
+
+  }
+
+  updateDisplay();
+
+  if (!running) return;
+
+  scheduleNextWave();
+
+}
+
+/* =========================================
+   WAVES
+========================================= */
+
+function nextWave() {
+
+  if (!running || paused) return;
+
+  locked = false;
+
+  wave++;
+
+  const answers = generateMission();
+
+  createEnemies(answers);
+
+  updateDisplay();
+
+}
+
+function scheduleNextWave() {
+
+  locked = true;
+
+  if (waveDelay) {
+    clearTimeout(waveDelay);
+  }
+
+  waveDelay = setTimeout(() => {
+
+    waveDelay = null;
+
+    if (running && !paused) {
+      nextWave();
+    }
+
+  }, 700);
+
+}
+
+/* =========================================
+   GAME ANIMATION
+========================================= */
+
+function getEnemySpeed() {
+
+  const selectedSpeed = speedSelect.value;
+
+  let baseSpeed = 0.55;
+
+  if (selectedSpeed === "relaxed") {
+    baseSpeed = 0.28;
+  }
+
+  if (selectedSpeed === "normal") {
+    baseSpeed = 0.55;
+  }
+
+  if (selectedSpeed === "fast") {
+    baseSpeed = 0.95;
+  }
+
+  const waveBoost =
+    1 + Math.min(wave - 1, 30) * 0.035;
+
+  return baseSpeed * waveBoost * speedMultiplier;
+
+}
+
+function animate(timestamp) {
+
+  if (!running || paused) return;
+
+  if (!lastFrame) {
+    lastFrame = timestamp;
+  }
+
+  const delta = Math.min(
+    (timestamp - lastFrame) / 16.67,
+    3
+  );
+
+  lastFrame = timestamp;
+
+  if (!locked) {
+
+    const movement =
+      getEnemySpeed() * delta;
+
+    let reachedBottom = false;
+
+    enemies.forEach(enemy => {
+
+      enemy.y += movement;
+
+      enemy.element.style.top =
+        enemy.y + "px";
+
+      if (enemy.y >= arena.clientHeight - 75) {
+        reachedBottom = true;
+      }
+
+    });
+
+    if (reachedBottom) {
+
+      locked = true;
+
+      loseLife(
+        "💥 An invader reached your ship! " +
+        "Answer: " + currentAnswer
+      );
+
+      if (running) {
+        scheduleNextWave();
+      }
+
+    }
+
+  }
+
+  const progress =
+    Math.min(
+      100,
+      ((enemies[0]?.y || 0) /
+      (arena.clientHeight - 75)) * 100
+    );
+
+  progressFill.style.width =
+    progress + "%";
+
+  animationId =
+    requestAnimationFrame(animate);
+
+}
+
+/* =========================================
+   START GAME
+========================================= */
+
+function startGame() {
+
+  stopGame();
+
+  score = 0;
+  lives = 3;
+  streak = 0;
+  hits = 0;
+  wave = 1;
+
+  running = true;
+  paused = false;
+  locked = false;
+
+  lastFrame = 0;
+
+  speedMultiplier = 1;
+
+  overlay.classList.add("hidden");
+
+  startButton.textContent =
+    "🔄 Restart Mission";
+
+  pauseButton.disabled = false;
+
+  pauseButton.textContent = "⏸ Pause";
+
+  difficultySelect.disabled = true;
+  missionSelect.disabled = true;
+  speedSelect.disabled = true;
+
+  showFeedback(
+    "🚀 Mission launched! Find the correct invader.",
+    true
+  );
+
+  updateDisplay();
+
+  const answers = generateMission();
+
+  createEnemies(answers);
+
+  animationId =
+    requestAnimationFrame(animate);
+
+}
+
+/* =========================================
+   PAUSE / RESUME
+========================================= */
+
+function togglePause() {
+
+  if (!running) return;
+
+  paused = !paused;
+
+  if (paused) {
+
+    cancelAnimationFrame(animationId);
+    animationId = null;
+
+    pauseButton.textContent = "▶ Resume";
+
+    showFeedback("⏸ Mission paused.", true);
+
+    overlay.classList.remove("hidden");
+
+    overlay.querySelector("h2").textContent =
+      "⏸ MISSION PAUSED";
+
+    overlay.querySelector("p").textContent =
+      "Take a break. Resume when ready.";
+
+    overlayStart.textContent =
+      "▶ RESUME MISSION";
+
+  } else {
+
+    overlay.classList.add("hidden");
+
+    pauseButton.textContent = "⏸ Pause";
+
+    showFeedback(
+      "🚀 Mission resumed!",
+      true
+    );
+
+    lastFrame = 0;
+
+    animationId =
+      requestAnimationFrame(animate);
+
+  }
+
+}
+
+/* =========================================
+   STOP GAME
+========================================= */
+
+function stopGame() {
+
+  running = false;
+  paused = false;
+
+  if (animationId !== null) {
+    cancelAnimationFrame(animationId);
+    animationId = null;
+  }
+
+  if (waveDelay !== null) {
+    clearTimeout(waveDelay);
+    waveDelay = null;
+  }
+
+  removeEnemies();
+
+}
+
+/* =========================================
+   GAME OVER
+========================================= */
+
+function endGame() {
+
+  stopGame();
+
+  pauseButton.disabled = true;
+
+  difficultySelect.disabled = false;
+  missionSelect.disabled = false;
+  speedSelect.disabled = false;
+
+  startButton.textContent =
+    "🔄 Play Again";
+
+  overlay.classList.remove("hidden");
+
+  overlay.querySelector("h2").textContent =
+    "💀 GAME OVER";
+
+  overlay.querySelector("p").textContent =
+    "Final Score: " + score +
+    " | Invaders Destroyed: " + hits +
+    " | Waves Reached: " + wave;
+
+  overlayStart.textContent =
+    "🚀 PLAY AGAIN";
+
+  showFeedback(
+    "Mission ended. Try to beat your high score!",
+    false
+  );
+
+}
+
+/* =========================================
+   BUTTON EVENTS
+========================================= */
+
+startButton.addEventListener(
+  "click",
+  startGame
+);
+
+pauseButton.addEventListener(
+  "click",
+  togglePause
+);
+
+overlayStart.addEventListener(
+  "click",
+  () => {
+
+    if (running && paused) {
+      togglePause();
+    } else {
+      startGame();
+    }
+
+  }
+);
+
+/* =========================================
+   KEYBOARD SHORTCUTS
+========================================= */
+
+document.addEventListener(
+  "keydown",
+  event => {
+
+    if (
+      event.code === "Space" &&
+      running &&
+      document.activeElement.tagName !== "BUTTON" &&
+      document.activeElement.tagName !== "SELECT"
+    ) {
+
+      event.preventDefault();
+
+      togglePause();
+
+    }
+
+    if (
+      event.key === "Escape" &&
+      running &&
+      !paused
+    ) {
+      togglePause();
+    }
+
+  }
+);
+
+/* =========================================
+   INITIAL DISPLAY
+========================================= */
+
+updateDisplay();
+
+console.log(
+  "Hersey's HEX INVADERS loaded successfully."
+);
+
+</script>
+
+</body>
+</html>
